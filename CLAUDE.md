@@ -1,0 +1,58 @@
+# Suivi muscu maison
+
+Outil personnel de Tom (étudiant en L3 STAPS entraînement sportif). Répondre en français, avec des mots simples, et le guider pas à pas pour les installations. Pour une décision de cadrage, lui poser des questions interactives.
+
+## Principe
+Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série par série, la course se fait au ressenti.
+
+## Fichiers
+- `index.html` : version d'essai complète (HTML, CSS et JS dans un seul fichier, sans dépendance). Écrans Semaine, Séance, Programme, Progression.
+- `scriptable/widget-test.js` : widget iPhone avec de fausses séances. Aperçu correct sur l'iPhone 14 de Tom ; rangée de carrés à recentrer, icônes à ajouter.
+- `scriptable/garmin-test.js` : lecture des 3 dernières courses. Test réussi sur son iPhone.
+
+## Décisions prises par Tom
+- Couleurs 60 % noir, 30 % gris, 10 % accent : vert `#2ECC71` pour la muscu, turquoise `#22C7D6` pour la course.
+- Widget : 7 carrés, du lundi au dimanche. Gris = rien, contour vert = muscu prévue, vert plein = muscu faite, turquoise plein = course faite, carré partagé en deux si les deux le même jour.
+- Widget sur iPhone seulement : le widget sur Mac échoue (« connexion à l'iPhone impossible »). Sur Mac, l'outil s'ouvre depuis le Dock.
+- 3 séances par semaine (Haut, Bas, Corps entier), chaque grand groupe travaillé 2 fois, jours choisis chaque semaine.
+- 12 semaines : 4 d'endurance musculaire, puis 8 d'hypertrophie.
+- Validation série par série avec minuteur de repos. Un RPE de 0 à 10 par séance, muscu et course.
+- Séance manquée : Tom choisit de la reporter ou de la sauter.
+- Courses jamais planifiées : importées de Garmin, Tom ajoute seulement son RPE.
+- Conseils tirés de ses cours, auteur cité, à appliquer, modifier ou ignorer.
+- Matériel : deux haltères réglables de 4 à 41,5 kg par 1,5 kg, élastiques, poids du corps. Ni banc ni barre de traction.
+- Hébergement : il a déjà un compte GitHub.
+
+## Choix de Claude, à faire confirmer
+- Les exercices de chaque séance. Aucun n'utilise encore les élastiques.
+- Endurance : 15 à 20 reps, 45 s de repos (absent de ses cours). Hypertrophie : 8 à 12 reps (dans ses cours), 90 s de repos.
+- Séries par semaine : 2, 3, 3, 2 puis 3, 3, 4, 2 puis 3, 4, 4, 2 (la dernière de chaque bloc est allégée).
+
+## Règles de conseil (déjà codées)
+- Monter d'abord les reps, puis la charge d'un cran. Si le cran dépasse 10 %, gagner 3 reps de plus avant de charger.
+- RPE de 9 ou plus : garder la cible. Semaine allégée : aucun conseil.
+- Deux séances de suite sous le minimum : un cran de moins.
+- Changement de phase : charge estimée avec Epley (hors de ses cours, le signaler).
+- Alertes : monotonie > 2 (Foster 2001), ratio charge aiguë / chronique > 1,5 (semaine passée / moyenne des 3 précédentes).
+
+## Architecture prévue
+- Page sur GitHub Pages, données dans Supabase (offre gratuite), accès par connexion et règles RLS : chacun ne lit que ses lignes.
+- Le widget Scriptable lit la semaine dans Supabase, récupère les courses Garmin et les envoie à Supabase.
+- Un projet Supabase gratuit est mis en pause après une semaine presque sans activité : les lectures du widget devraient l'éviter.
+- iOS décide du rythme de rafraîchissement du widget.
+
+## Garmin (Personal API, lecture seule)
+- Jeton : `POST https://personal.connectapi.garmin.com/personalapitoken-service/personal-api/personal-api-key/token`, en-tête `Authorization: ApiKey <clé>`. Réponse en texte brut, valable 24 h.
+- Courses : `GET /activitylist-service/activities/search/activities?start=0&limit=3&activityType=running`, en-tête `Authorization: Bearer <jeton>`. Champs utilisés : `startTimeLocal`, `duration` (s), `distance` (m).
+- La clé est dans le trousseau de Scriptable (`garmin_cle_perso`) et dure un an au plus. Ne jamais la demander, l'afficher, l'écrire dans un fichier ou la publier sur GitHub.
+
+## État actuel
+- L'outil enregistre dans `localStorage` (clé `muscu-essai-v1`, objet `S`), sans synchronisation. Au premier lancement, il affiche des séances inventées.
+- Parcours complet testé dans Chrome au format iPhone, pas encore sur l'iPhone.
+
+## Prochaines étapes
+1. Recueillir les retours de Tom sur la version d'essai et corriger.
+2. Mettre la page en ligne sur GitHub Pages.
+3. Créer la base Supabase et la connexion, remplacer `localStorage`, retirer l'exemple et les textes « version d'essai ».
+4. Relier le widget à Supabase, puis Garmin.
+5. Installer l'outil sur l'écran d'accueil de l'iPhone et dans le Dock du Mac.
