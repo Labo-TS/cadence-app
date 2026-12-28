@@ -1,6 +1,6 @@
-# Suivi muscu maison
+# Cadence
 
-Outil personnel de Tom (étudiant en L3 STAPS entraînement sportif). Répondre en français, avec des mots simples, et le guider pas à pas pour les installations. Pour une décision de cadrage, lui poser des questions interactives.
+« Cadence » est le suivi de muscu à la maison, outil personnel de Tom (étudiant en L3 STAPS entraînement sportif). Répondre en français, avec des mots simples, et le guider pas à pas pour les installations. Pour une décision de cadrage, lui poser des questions interactives.
 
 ## Principe
 Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série par série, la course se fait au ressenti.
