@@ -96,16 +96,23 @@ main{max-width:1120px;margin:0 auto;padding:22px 16px;display:grid;gap:20px}
 <style>
 nav{position:fixed;inset:auto 0 0;background:var(--pan);border-top:1px solid var(--gris);z-index:4;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-nav a{display:grid;place-items:center;height:58px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;border-top:3px solid transparent}
-nav a[aria-current]{color:var(--ink);border-color:var(--v)}
+nav a{display:grid;place-items:center;height:58px;color:var(--mut);-webkit-tap-highlight-color:transparent;transition:color .15s ease-out}
+nav svg{width:28px;height:28px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+nav svg .f{fill:currentColor;fill-opacity:0;transition:fill-opacity .15s ease-out}
+nav a:active svg{transform:scale(.9)}
+nav a[aria-current]{color:var(--v)}nav a[aria-current] svg{stroke-width:2.2}nav a[aria-current] .f{fill-opacity:.24}
 dialog{border:0;border-radius:18px;background:var(--pan);color:var(--ink);width:min(520px,calc(100% - 24px));padding:20px;max-height:86vh;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.7)}dialog form{display:grid;gap:14px}label{display:grid;gap:4px;font-size:14px;color:var(--mut)}label>*{color:var(--ink)}
 .deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label.coche{display:flex;align-items:center;gap:10px;min-height:44px}label.coche input{width:22px;min-height:22px;accent-color:var(--v)}
-@media(max-width:430px){nav a{font-size:14px}}
 </style>
 <div id="repos" hidden role="timer" aria-label="Temps de repos"><b id="rt">0:00</b><button data-a="rplus">+15 s</button><button data-a="rstop">Passer</button><u id="rb"></u></div>
-<nav aria-label="Écrans"><div><a href="#semaine">Semaine</a><a href="#seance">Séance</a><a href="#programme">Programme</a><a href="#progression">Progression</a></div></nav>
+<nav aria-label="Écrans"><div>
+<a href="#semaine" aria-label="Semaine" title="Semaine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a>
+<a href="#seance" aria-label="Séance" title="Séance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6M2.5 10.5v3M21.5 10.5v3"/><rect class="f" x="5" y="6" width="4" height="12" rx="1.6"/><rect class="f" x="15" y="6" width="4" height="12" rx="1.6"/></svg></a>
+<a href="#programme" aria-label="Programme" title="Programme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="4.5" y="4.5" width="15" height="16.5" rx="3.5"/><path d="M9.5 3h5v3h-5zM8.5 11.5h7M8.5 15.5h4.5"/></svg></a>
+<a href="#progression" aria-label="Progression" title="Progression"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5 9 11.5l4 4L20.5 7M15 6.5h5.5V12"/></svg></a>
+</div></nav>
 <dialog id="dlg" aria-labelledby="dt"><form method="dialog" id="df"></form></dialog>
 
 <script>
