@@ -158,6 +158,7 @@ button.course{display:flex;align-items:center;justify-content:center;gap:9px}but
 .equi{display:grid;gap:2px}.equi>div{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,clamp(38px,12vw,56px)) 30px;align-items:center;min-height:36px}.equi>div>*{justify-self:center}.equi>div>:first-child{justify-self:start}.equi>div>:last-child{justify-self:end}
 .equi small{font-size:14px;color:var(--mut)}.equi i{width:13px;height:13px;border-radius:50%;background:var(--gris)}.equi i.on{background:var(--v)}.equi b{font:600 16px var(--chif)}
 label.cs{grid-template-columns:minmax(0,1fr) auto;color:var(--ink);font-size:17px;cursor:pointer}label.cs input{width:auto;min-height:44px}
+.regle label{gap:1px}.regle small{font-size:15px;color:var(--mut)}.pas input::placeholder{color:var(--mut)}
 .regle{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:12px;align-items:center;font-size:17px;color:var(--ink)}
 .pas input{border:0;background:none;padding:0;text-align:center;font:600 21px var(--chif);min-height:48px;-moz-appearance:textfield;appearance:textfield}.pas input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 @media(prefers-reduced-motion:reduce){.seg::before,.sem span{transition:none}}
@@ -194,6 +195,10 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
 .poignee{position:sticky;top:0;z-index:1;margin:0 -18px;padding:24px 14px 8px 18px;background:var(--pan);display:flex;gap:12px;align-items:center;justify-content:space-between;touch-action:none;cursor:grab}
 .poignee::before{content:"";position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--trait)}
 #dt{outline:none;-webkit-user-select:none;user-select:none}.x{flex:none;width:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--mut)}.x svg{width:18px}
+/* fenêtre à remplir : une carte au milieu de la partie visible */
+#df:has(input){inset:calc(var(--sh) + 12px) 0 calc(var(--sb) + 12px);margin:auto;height:fit-content;width:calc(100% - 28px);max-height:calc(100% - var(--sh) - var(--sb) - 24px);border-radius:26px;padding-bottom:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.clavier #df:has(input){inset-block-end:12px;max-height:calc(100% - var(--sh) - 24px)}
+#df:has(input) .poignee{border-radius:26px 26px 0 0;padding-top:18px}#df:has(input) .poignee::before{display:none}
 #df:has(.rpe){height:min(720px,calc(100% - var(--sh) - 24px));grid-template-rows:auto auto minmax(250px,1fr) auto}#df:has(.rpe) #dt{font-size:25px}
 .actions{display:grid;gap:10px;margin-top:4px}.actions button{min-height:52px}.actions .go:disabled{opacity:1;background:var(--gris);color:var(--mut)}
 label{display:grid;gap:6px;font-size:15px;color:var(--mut)}label[hidden]{display:none}label>*{color:var(--ink)}
@@ -571,10 +576,10 @@ function ressort(vers,v,fin,rep=.34,am=1){
 }
 const mesurer=()=>{const f=$('df'),t=f.style.transform;f.style.transform='none';fh=Math.max(1,innerHeight-f.getBoundingClientRect().top);f.style.transform=t;f.classList.toggle('libre',f.scrollHeight<=f.clientHeight+1)};
 function fen(titre,corps,ok,fn,extra=''){
-  const f=$('df'),deja=$('dlg').open,h0=f.offsetHeight;stop?.();enFin=false;f.inert=false;
+  const f=$('df'),deja=$('dlg').open,y0=f.getBoundingClientRect().top;stop?.();enFin=false;f.inert=false;
   f.innerHTML=`<div class="poignee"><h2 id="dt" tabindex="-1">${titre}</h2><button type="button" class="x" data-a="ferme" aria-label="Fermer">${CROIX}</button></div>${corps}<div class="actions"><button class="go" value="ok">${ok}</button>${extra}</div>`;
   quand=fn;f.scrollTop=0;if(!deja)$('dlg').showModal();
-  mesurer();caler();poser(deja?Math.max(0,f.offsetHeight-h0):fh);$('dt').focus({preventScroll:true});ressort(0,0);
+  mesurer();caler();poser(deja?Math.max(0,y0-innerHeight+fh):fh);$('dt').focus({preventScroll:true});ressort(0,0);
 }
 function fermer(v=0,envoi=false){if(!$('dlg').open||enFin)return;enFin=true;if(envoi)$('df').inert=true;ressort(fh+40,Math.max(0,v),()=>{enFin=false;$('dlg').close()},.32)}
 $('df').addEventListener('submit',ev=>{ev.preventDefault();const b=ev.submitter?.value??'ok';if(quand&&quand(Object.fromEntries(new FormData($('df'))),b)===false)return;fermer(0,true)});
@@ -646,7 +651,11 @@ function fRpe(l,neuf){
   e=creerEchelleRPE($('df'),{question,note:l.rpe,bouton:$('df').querySelector('.go')});
   $('df').querySelector('.rpe-barre').focus({preventScroll:true});
 }
-const regle=(n,l,v,a,pas=1)=>`<div class="regle"><label for="f${n}" style="font-size:inherit;color:inherit">${l}</label><div class="pas"><button type="button" data-a="pm" data-v="-${pas}" aria-label="Moins, ${l}">−</button><input name="${n}" id="f${n}" type="number" inputmode="numeric" value="${v}" ${a} required><button type="button" data-a="pm" data-v="${pas}" aria-label="Plus, ${l}">+</button></div></div>`;
+const regle=(n,l,v,a,pas=1,sous='')=>`<div class="regle"><label for="f${n}" style="font-size:inherit;color:inherit">${l}${sous&&`<small>${sous}</small>`}</label><div class="pas"><button type="button" data-a="pm" data-v="-${pas}" aria-label="Moins, ${l}">−</button><input name="${n}" id="f${n}" type="number" inputmode="numeric" value="${v}" ${a} required><button type="button" data-a="pm" data-v="${pas}" aria-label="Plus, ${l}">+</button></div></div>`;
+const derC=()=>S.logs.filter(l=>l.t==='c').sort((a,b)=>a.d<b.d?-1:1).pop();
+// lecture seule : on règle avec − et +, le clavier de l'iPhone ne s'ouvre pas
+const champDuree=v=>regle('dur','Durée',v,'min="1" max="600" readonly',1,'en minutes');
+const champKm=v=>regle('km','Distance',v??'',`min="0" max="200" step="0.1" placeholder="—" data-dep="${derC()?.km||5}" readonly`,1,'en km, facultatif');
 const num=(n,l,v,a='')=>`<label>${l}<input name="${n}" id="f${n}" type="number" inputmode="decimal" value="${v??''}" ${a}></label>`;
 const opts=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('');
 const duree=v=>Math.max(1,Math.round(+v.dur||1));
@@ -658,9 +667,9 @@ function fJour(d){
   fen(nj(d)[0].toUpperCase()+nj(d).slice(1)+' '+court(d),`<label>Séance à placer<select name="s" id="fs">${opts(NOMS)}</select></label>`,'Placer',v=>{S.plan[d]=v.s;maj()});
 }
 const jDispo=d=>{const m=d<auj()?auj():lundi(d)<auj()?auj():lundi(d);return Array.from({length:10},(_,i)=>plus(m,i)).filter(x=>x!==d&&!S.plan[x])};
-function fCourse(d=auj()){fen("J'ai couru",`<label>Jour<input type="date" name="d" id="fd" value="${d}" max="${auj()}" required></label><div class="deux">${num('dur','Durée (min)',null,'min="1" max="600" required')}${num('km','Distance (km), facultatif',null,'min="0" step="0.01"')}</div><p class="pt mut">Plus tard, Garmin remplira la durée et la distance. Il ne te restera que la note d’effort.</p>`,'Enregistrer',v=>{const l={id:S.n++,t:'c',d:v.d,km:+v.km||null,dur:duree(v),rpe:null};S.logs.push(l);maj();fRpe(l,true);return false})}
+function fCourse(d=auj()){fen("J'ai couru",`<label>Jour<input type="date" name="d" id="fd" value="${d}" max="${auj()}" required></label>${champDuree(derC()?.dur||30)}${champKm(null)}<p class="pt mut">Plus tard, Garmin remplira la durée et la distance. Il ne te restera que la note d’effort.</p>`,'Enregistrer',v=>{const l={id:S.n++,t:'c',d:v.d,km:+v.km||null,dur:duree(v),rpe:null};S.logs.push(l);maj();fRpe(l,true);return false})}
 function fLog(l){const det=l.t==='m'?`<div class="pt">${l.ex.filter(x=>x.s.length).map(x=>`<div>${esc(x.nom)} : <span class="mut">${x.s.map(s=>s.r+(s.kg?' × '+fr(s.kg)+' kg':x.type==='sec'?' s':'')).join(', ')}</span></div>`).join('')}</div>`:'';
-  fen((l.t==='c'?'Course':NOMS[l.s])+', '+nj(l.d)+' '+court(l.d),det+(l.t==='c'?`<div class="deux">${num('dur','Durée (min)',l.dur,'min="1" max="600" required')}${num('km','Distance (km), facultatif',l.km,'min="0" step="0.01"')}</div>`:num('dur','Durée (min)',l.dur,'min="1" max="600" required'))+`<button type="button" class="effort" data-a="effort">${l.rpe==null?'<i></i><span>Noter ton effort</span>':`<i style="background:${RPE_COULEURS[l.rpe]}"></i><span>RPE ${l.rpe}<small>${rpeMot(l.rpe)}</small></span>`}<span class="chev">${CHEVD}</span></button>`,'Enregistrer',(v,b)=>{if(b==='suppr'){fen(l.t==='c'?'Supprimer cette course ?':'Supprimer cette séance ?',l.t==='c'?'<p>Elle sort de ton historique et de ta charge de la semaine.</p>':`<p>Elle sort de ton historique et de tes courbes.${Object.keys(l.avant||{}).some(i=>S.cible[i]?.log===l.id)?' Les charges qu’elle avait changées reviennent à leur valeur d’avant.':''}</p>`,'Supprimer',()=>{effacer(l);maj()},ANNULER);return false}l.dur=duree(v);if(l.t==='c')l.km=+v.km||null;maj();if(b==='effort'){fRpe(l);return false}},'<button value="suppr" formnovalidate>Supprimer</button>')}
+  fen((l.t==='c'?'Course':NOMS[l.s])+', '+nj(l.d)+' '+court(l.d),det+champDuree(l.dur)+(l.t==='c'?champKm(l.km):'')+`<button type="button" class="effort" data-a="effort">${l.rpe==null?'<i></i><span>Noter ton effort</span>':`<i style="background:${RPE_COULEURS[l.rpe]}"></i><span>RPE ${l.rpe}<small>${rpeMot(l.rpe)}</small></span>`}<span class="chev">${CHEVD}</span></button>`,'Enregistrer',(v,b)=>{if(b==='suppr'){fen(l.t==='c'?'Supprimer cette course ?':'Supprimer cette séance ?',l.t==='c'?'<p>Elle sort de ton historique et de ta charge de la semaine.</p>':`<p>Elle sort de ton historique et de tes courbes.${Object.keys(l.avant||{}).some(i=>S.cible[i]?.log===l.id)?' Les charges qu’elle avait changées reviennent à leur valeur d’avant.':''}</p>`,'Supprimer',()=>{effacer(l);maj()},ANNULER);return false}l.dur=duree(v);if(l.t==='c')l.km=+v.km||null;maj();if(b==='effort'){fRpe(l);return false}},'<button value="suppr" formnovalidate>Supprimer</button>')}
 
 // ---------- séance ----------
 function demarrer(s){
@@ -671,7 +680,7 @@ function demarrer(s){
 }
 function finir(){
   const E=S.encours, d0=iso(new Date(E.t0)), reste=E.ex.flatMap(x=>x.s).filter(s=>!s.ok).length, min=Math.max(1,Math.min(180,Math.round((Date.now()-E.t0)/6e4)));
-  fen('Séance terminée',`${reste?`<p>${reste} série${reste>1?'s ne sont':' n’est'} pas validée${reste>1?'s':''}. Elles ne seront pas comptées.</p>`:''}${d0===auj()?'':`<label>Jour de la séance<input type="date" name="d" id="fd" value="${d0}" min="${d0}" max="${auj()}" required></label>`}${num('dur','Durée (min)',min,'min="1" max="600" required')}<p class="pt mut">Ensuite, tu notes ton effort. Ton cours conseille de le faire 30 minutes après la séance : tu peux choisir « Noter plus tard ».</p>`,'Enregistrer',v=>{
+  fen('Séance terminée',`${reste?`<p>${reste} série${reste>1?'s ne sont':' n’est'} pas validée${reste>1?'s':''}. Elles ne seront pas comptées.</p>`:''}${d0===auj()?'':`<label>Jour de la séance<input type="date" name="d" id="fd" value="${d0}" min="${d0}" max="${auj()}" required></label>`}${champDuree(min)}<p class="pt mut">Ensuite, tu notes ton effort. Ton cours conseille de le faire 30 minutes après la séance : tu peux choisir « Noter plus tard ».</p>`,'Enregistrer',v=>{
     const d=v.d||d0, l={id:S.n++,t:'m',d,s:E.s,sem:E.sem,ex:E.ex.map(x=>({id:x.id,nom:x.nom,type:x.type,prevu:x.s.length,s:x.s.filter(s=>s.ok).map(s=>({r:s.r,kg:s.kg}))}))};
     l.dur=duree(v);l.rpe=null;S.logs.push(l);
     if(S.plan[d]===E.s)delete S.plan[d];else{const p=Object.keys(S.plan).sort().find(x=>S.plan[x]===E.s&&lundi(x)===lundi(d));if(p)delete S.plan[p]}
@@ -720,7 +729,7 @@ const A={
   repere:v=>v==='mono'
     ?fen('Monotonie','<p>Elle compare tes jours entre eux sur la semaine passée : charge moyenne par jour, divisée par l’écart entre les jours. Plus tes jours se ressemblent, plus elle monte.</p><p>Au-dessus de 2, varie davantage jours durs et jours faciles.</p><p class="pt mut">Source : Foster et al. 2001. Il faut une semaine complète avec des RPE.</p>','Compris',null)
     :fen('Charge aiguë / chronique','<p>C’est la charge de la semaine passée, divisée par la moyenne des 3 semaines d’avant.</p><p>Au-dessus de 1,5, la hausse est brutale : allège cette semaine.</p><p class="pt mut">Repère de ton cours, pas une prédiction de blessure. Il faut 4 semaines terminées.</p>','Compris',null),
-  pm:(v,b)=>{const i=b.parentNode.querySelector('input');if(v>0)i.stepUp(+v);else i.stepDown(-v)},
+  pm:(v,b)=>{const i=b.parentNode.querySelector('input');if(i.value===''&&i.dataset.dep){i.value=i.dataset.dep;return}if(v>0)i.stepUp(+v);else i.stepDown(-v)},
   sea:v=>{const a=seaVue();if(v===a)return;seaV=v;rendre();entrer(v>a?1:-1,'.sea.vu')},
   pourquoi:()=>fen('Pourquoi ce découpage ?','<p>Trois semaines qui montent, puis une semaine allégée : c’est l’organisation type de ton cours.</p><p>L’endurance prépare muscles et tendons. Ensuite, 8 à 12 reps pour prendre du muscle (efforts répétés, cours d’O. Bernard).</p><p class="mut">Les 15 à 20 reps de l’endurance ne viennent pas de tes cours : c’est un choix à confirmer.</p>','Compris',null),
   sem:v=>{const i=+v,s=S.semaines[i];fen('Semaine '+(i+1),`${regle('s','Séries par exercice',s.s,'min="1" max="8"')}${regle('min','Reps minimum',s.min,'min="1" max="50"')}${regle('max','Reps maximum',s.max,'min="1" max="50"')}${regle('repos','Repos, en secondes',s.repos,'min="10" max="300"',5)}<label class="coche"><input type="checkbox" name="leg"${s.leg?' checked':''}>Semaine allégée</label><label class="coche"><input type="checkbox" name="suite">Copier reps et repos sur les semaines suivantes de la phase</label>`,'Enregistrer',f=>{const mi=+f.min,ma=Math.max(mi,+f.max);Object.assign(s,{s:+f.s,repos:+f.repos,min:mi,max:ma,leg:!!f.leg});if(f.suite)S.semaines.forEach((z,j)=>{if(j>i&&z.p===s.p)Object.assign(z,{min:mi,max:ma,repos:s.repos})});maj()})},
@@ -735,7 +744,7 @@ const A={
 // + et − : un appui long fait défiler les chiffres
 let appui=0, tenu=false;
 const pasA='[data-a=plus],[data-a=moins],[data-a=pm]', finAppui=()=>{clearTimeout(appui);if(tenu)setTimeout(()=>{tenu=false},60)};
-document.addEventListener('pointerdown',ev=>{const b=ev.target.closest?.(pasA);if(!b||ev.button)return;tenu=false;clearTimeout(appui);const f=()=>{if(!b.isConnected)return;tenu=true;A[b.dataset.a](b.dataset.v,b);appui=setTimeout(f,90)};appui=setTimeout(f,420)});
+document.addEventListener('pointerdown',ev=>{const b=ev.target.closest?.(pasA);if(!b||ev.button)return;tenu=false;clearTimeout(appui);let n=0;const f=()=>{if(!b.isConnected)return;tenu=true;A[b.dataset.a](b.dataset.v,b);appui=setTimeout(f,++n>12?45:90)};appui=setTimeout(f,420)});
 for(const t of['pointerup','pointercancel','blur'])addEventListener(t,finAppui);
 document.addEventListener('click',ev=>{
   const l=ev.target.closest('nav a');
