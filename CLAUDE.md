@@ -55,7 +55,7 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 - En ligne : https://labo-ts.github.io/cadence-app/. Un envoi sur `main` met la page à jour en quelques minutes.
 - Installé sur l'écran d'accueil de l'iPhone de Tom, le nom « Cadence » s'affiche sous l'icône.
 - L'outil enregistre dans `localStorage` (clé `muscu-essai-v1`, objet `S`), sans synchronisation. Au premier lancement, il affiche des séances inventées.
-- Tous les écrans sont refaits et testés dans Chrome au format iPhone, pas encore sur l'iPhone.
+- Tous les écrans sont refaits et testés dans Chrome au format iPhone. Tom confirme que tout marche sur son iPhone (28 décembre 2026), pas encore essayé pendant une vraie séance.
 - Progression : pour les exercices en reps, la comparaison reste dans une même phase (la cible baisse en hypertrophie, ce n'est pas une régression).
 - Graphiques : vert et turquoise sont proches quand ils se touchent, donc toujours ajouter une icône et un chiffre.
 
