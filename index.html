@@ -9,8 +9,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b0d0c">
-<link rel="apple-touch-icon" href="icone-180.png">
-<link rel="icon" type="image/png" href="icone-180.png">
+<link rel="apple-touch-icon" href="icone-180.png?v=2">
+<link rel="icon" type="image/png" href="icone-180.png?v=2">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="lancement-iphone14.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Carnet de musculation à la maison, version d'essai. On place trois séances dans la semaine, on valide chaque série avec un minuteur de repos, on note un RPE et on reçoit des conseils de progression. Fond noir, panneaux gris, vert pour la musculation et turquoise pour la course, avec sept carrés pour les jours. Autres noms : journal d'entraînement, tracker de séances, programme de 12 semaines.">
 <style>
@@ -61,6 +62,7 @@ nav svg .f{fill:currentColor;fill-opacity:0;transition:fill-opacity .15s ease-ou
 nav a:active svg{transform:scale(.9)}
 nav a[aria-current]{color:var(--v)}nav a[aria-current] svg{stroke-width:2.2}nav a[aria-current] .f{fill-opacity:.24}
 /* semaine */
+.marque{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:700;letter-spacing:-.025em;line-height:1}.marque svg{height:28px;display:block}
 .jours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.4vw,14px)}
 .jour{background:none;padding:0;border-radius:14px;display:grid;gap:6px;justify-items:center;font-weight:500;min-height:0}
 .jour:active{background:none;transform:scale(.94)}
@@ -268,6 +270,7 @@ function exemple(){
 const HALT='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="9.2" width="2.6" height="5.6" rx="1"/><rect x="4.2" y="6" width="3.8" height="12" rx="1.2"/><rect x="8" y="10.7" width="8" height="2.6"/><rect x="16" y="6" width="3.8" height="12" rx="1.2"/><rect x="20.4" y="9.2" width="2.6" height="5.6" rx="1"/></svg>';
 const COUR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.6" cy="3.9" r="2.1" fill="currentColor" stroke="none"/><path d="M13.4 8.2 10.6 14l4 2.6-.8 5.2M10.6 14l-1.7 3.6H4.2M13.4 8.2 8.8 8.6 6.6 12M13.4 8.2l2.8 3.6 3.6-.4"/></svg>';
 const CHEVD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>', CHEVG=CHEVD.replace('m9 5 7 7-7 7','m15 5-7 7 7 7'), CROIX=CHEVD.replace('m9 5 7 7-7 7','M5.5 5.5l13 13M18.5 5.5l-13 13');
+const LOGO='<svg viewBox="80 80 306 352" aria-hidden="true"><g stroke-width="18" stroke-linejoin="round"><path fill="#2ecc71" stroke="#2ecc71" d="M369.2,138.8 A163 163 0 0 0 304.4,100.4 L290.8,159.1 A103 103 0 0 1 324.3,178.9ZM266.8,93.4 A163 163 0 0 0 192.5,105.9 L220,159.5 A103 103 0 0 1 258.3,153ZM159.2,124.8 A163 163 0 0 0 110.6,182.4 L166.2,205.5 A103 103 0 0 1 191.3,175.9ZM97.4,218.3 A163 163 0 0 0 97.4,293.7 L154.8,275.4 A103 103 0 0 1 154.8,236.6ZM110.6,329.6 A163 163 0 0 0 159.2,387.1 L191.3,336.1 A103 103 0 0 1 166.2,306.5ZM192.5,406.1 A163 163 0 0 0 266.8,418.6 L258.3,359 A103 103 0 0 1 220,352.5Z"/><path fill="#22c7d6" stroke="#22c7d6" d="M304.4,411.6 A163 163 0 0 0 369.2,373.3 L324.3,333.1 A103 103 0 0 1 290.8,352.9Z"/></g></svg>';
 const COCHE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
 // ---------- écran Semaine ----------
@@ -295,7 +298,7 @@ function vSemaine(){
   if(S.encours)act=`<h2>Séance ${NOMS[S.encours.s]} en cours</h2><button class="go plein" data-a="aller" data-v="seance">Reprendre</button>`;
   else if(p)act=`<h2>Aujourd'hui : ${NOMS[p]}</h2><p class="mut">${S.seances[p].map(x=>esc(x.nom)).join(', ')}</p><button class="go plein" data-a="start" data-v="${p}">Démarrer la séance</button>`;
   else{const n=Object.keys(S.plan).filter(d=>d>auj()).sort()[0];act=`<h2>Rien de prévu aujourd'hui</h2><p class="mut">${n?'Prochaine séance : '+NOMS[S.plan[n]]+', '+nj(n)+'.':'Place tes séances de la semaine pour les voir ici.'}</p>`}
-  return`<div><div class="entete"><h1>${sem?'Semaine '+(w+1)+' sur 12':w<0?'Avant le programme':'Programme terminé'}</h1><div class="fleches"><button data-a="nav" data-v="-7" aria-label="Semaine précédente">${CHEVG}</button><button data-a="nav" data-v="7" aria-label="Semaine suivante">${CHEVD}</button></div></div><p class="mut">${court(lu)} au ${court(js[6])}${sem?' · '+PH[sem.p]+', '+sem.s+' séries de '+sem.min+' à '+sem.max+(sem.leg?', semaine allégée':''):''}</p>${lu!==lundi(auj())?'<button class="lien" data-a="nav" data-v="0" style="margin-left:-8px">Revenir à cette semaine</button>':''}</div>
+  return`<div class="marque">${LOGO}Cadence</div><div><div class="entete"><h1>${sem?'Semaine '+(w+1)+' sur 12':w<0?'Avant le programme':'Programme terminé'}</h1><div class="fleches"><button data-a="nav" data-v="-7" aria-label="Semaine précédente">${CHEVG}</button><button data-a="nav" data-v="7" aria-label="Semaine suivante">${CHEVD}</button></div></div><p class="mut">${court(lu)} au ${court(js[6])}${sem?' · '+PH[sem.p]+', '+sem.s+' séries de '+sem.min+' à '+sem.max+(sem.leg?', semaine allégée':''):''}</p>${lu!==lundi(auj())?'<button class="lien" data-a="nav" data-v="0" style="margin-left:-8px">Revenir à cette semaine</button>':''}</div>
   <div class="jours">${js.map(jour).join('')}</div>
   ${al?`<p class="pan">${al}</p>`:''}
   ${aplacer.length&&futur?`<div class="rang"><span>${place?'Touche maintenant un jour :':'À placer :'}</span>${aplacer.map(s=>`<button class="chip" aria-pressed="${place===s}" data-a="chip" data-v="${s}">${NOMS[s]}</button>`).join('')}</div>`:''}

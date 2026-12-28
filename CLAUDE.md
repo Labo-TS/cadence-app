@@ -7,7 +7,8 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 
 ## Fichiers
 - `index.html` : version d'essai complète (HTML, CSS et JS dans un seul fichier, sans dépendance). Écrans Semaine, Séance, Programme, Progression.
-- `manifest.webmanifest`, `icone-180.png`, `icone-512.png` : installation en plein écran et image de l'icône (un haltère en barres de rythme).
+- `logo.svg` : logo choisi par Tom, un C en sept morceaux pour les sept jours (six verts, un turquoise). Il sert à l'icône (`icone-180.png`, `icone-512.png`), à l'écran de lancement (`lancement-iphone14.png`) et en haut de l'écran Semaine.
+- `manifest.webmanifest` : installation en plein écran. Si l'icône change, augmenter le `?v=` dans `index.html` et ici.
 - `widget-test.js` : widget iPhone avec de fausses séances. Aperçu correct sur l'iPhone 14 de Tom ; rangée de carrés à recentrer, icônes à ajouter.
 - `garmin-test.js` : lecture des 3 dernières courses. Test réussi sur son iPhone.
 
