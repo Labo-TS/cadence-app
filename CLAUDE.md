@@ -57,6 +57,10 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 - L'outil enregistre dans `localStorage` (clé `muscu-essai-v1`, objet `S`), sans synchronisation. Au premier lancement, il affiche des séances inventées.
 - Tous les écrans sont refaits et testés dans Chrome au format iPhone. Tom confirme que tout marche sur son iPhone (28 décembre 2026), pas encore essayé pendant une vraie séance.
 - Progression : pour les exercices en reps, la comparaison reste dans une même phase (la cible baisse en hypertrophie, ce n'est pas une régression).
+- Un RPE manquant ne compte pas comme 0 : la monotonie et le ratio n'affichent pas de chiffre tant qu'il n'est pas noté.
+- Kilos, reps et secondes ne se mélangent jamais (`fam()`) : si le matériel d'un exercice change de mesure, sa cible et sa courbe repartent.
+- Supprimer une séance demande confirmation et remet les cibles qu'elle avait changées (`cible.log`, `l.avant`).
+- Haltères au maximum (41,5 kg) : conseiller la descente lente, puis une variante plus dure (choix de Claude, à faire confirmer).
 - Graphiques : vert et turquoise sont proches quand ils se touchent, donc toujours ajouter une icône et un chiffre.
 
 ## Prochaines étapes
