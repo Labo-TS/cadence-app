@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="lancement-iphone14.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="claude:search" content="Carnet de musculation à la maison, version d'essai. On place trois séances dans la semaine, on valide chaque série avec un minuteur de repos, on note un RPE et on reçoit des conseils de progression. Fond noir, panneaux gris, vert pour la musculation et turquoise pour la course, avec sept carrés pour les jours. Autres noms : journal d'entraînement, tracker de séances, programme de 12 semaines.">
+<meta name="claude:search" content="Carnet de musculation à la maison. On place trois séances dans la semaine, on valide chaque série avec un minuteur de repos, on note un RPE et on reçoit des conseils de progression. Fond noir, panneaux gris, vert pour la musculation et turquoise pour la course, avec sept carrés pour les jours. Autres noms : journal d'entraînement, tracker de séances, programme de 12 semaines.">
 <style>
 :root{color-scheme:dark;--bg:#0b0d0c;--pan:#1a1e1c;--gris:#2b302d;--trait:#3d4440;--ink:#f1f4f2;--mut:#a9b2ad;--v:#2ecc71;--t:#22c7d6;--sur:#06140b;
 --sh:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--nav:56px;
@@ -195,6 +195,8 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
 .poignee{position:sticky;top:0;z-index:1;margin:0 -18px;padding:24px 14px 8px 18px;background:var(--pan);display:flex;gap:12px;align-items:center;justify-content:space-between;touch-action:none;cursor:grab}
 .poignee::before{content:"";position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--trait)}
 #dt{outline:none;-webkit-user-select:none;user-select:none}.x{flex:none;width:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--mut)}.x svg{width:18px}
+#souci{color:var(--ink);font-weight:600}
+[hidden]{display:none!important}
 /* fenêtre à remplir : une carte au milieu de la partie visible */
 #df:has(input){inset:calc(var(--sh) + 12px) 0 calc(var(--sb) + 12px);margin:auto;height:fit-content;width:calc(100% - 28px);max-height:calc(100% - var(--sh) - var(--sb) - 24px);border-radius:26px;padding-bottom:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .clavier #df:has(input){inset-block-end:12px;max-height:calc(100% - var(--sh) - 24px)}
@@ -255,10 +257,12 @@ C:[e('c1','Squat avec haltères','Quadriceps','halt2'),e('c2','Pompes','Pectorau
 const sm=(p,s,leg)=>p==='E'?{p,s,min:15,max:20,repos:45,leg:!!leg}:{p,s,min:8,max:12,repos:90,leg:!!leg};
 const SEMAINES=[sm('E',2),sm('E',3),sm('E',3),sm('E',2,1),sm('H',3),sm('H',3),sm('H',4),sm('H',2,1),sm('H',3),sm('H',4),sm('H',4),sm('H',2,1)];
 const PH={E:'Endurance musculaire',H:'Hypertrophie'};
-const vide=()=>({v:1,exemple:false,debut:lundi(auj()),semaines:clone(SEMAINES),seances:clone(SEANCES),cible:{},plan:{},logs:[],conseils:[],encours:null,n:1});
+const vide=()=>({v:1,exemple:false,debut:lundi(auj()),semaines:clone(SEMAINES),seances:clone(SEANCES),cible:{},plan:{},logs:[],conseils:[],encours:null});
 
 let S, lu=lundi(auj()), place=null, exo=null;
-const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(x){}};
+const ranger=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(x){}}, relire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(x){return null}};
+let dernierId=0;const nid=()=>dernierId=Math.max(dernierId+1,Date.now()*100+Math.floor(Math.random()*100));
+const sauver=()=>{ranger(CLE,S);planifier()};
 const iSem=d=>Math.floor(ecart(S.debut,d)/7);
 const semDe=d=>S.semaines[Math.max(0,Math.min(11,iSem(d)))];
 const tousEx=()=>Object.values(S.seances).flat();
@@ -281,7 +285,7 @@ function conseil(x,l){
   const sem=l.sem, n=x.s.length, prev=x.prevu, base=S.seances[l.s]?.find(y=>y.id===x.id);
   if(sem.leg||!n||!base||fam(base.type)!==fam(x.type))return null;
   const kg=x.s[n-1].kg, rm=Math.min(...x.s.map(s=>s.r)), dur=(l.rpe||0)>=9;
-  const mk=(titre,raison,src,ap)=>({id:S.n++,log:l.id,ex:x.id,nom:x.nom,titre,raison,src,ap});
+  const mk=(titre,raison,src,ap)=>({id:nid(),log:l.id,ex:x.id,nom:x.nom,titre,raison,src,ap});
   if(n<prev)return null;
   if(dur)return mk('Garde la même cible','Séance notée '+l.rpe+' sur 10 : on consolide avant de monter.','Surcharge puis régénération, cours UE3',{kg,reps:rm});
   if(x.type==='sec')return rm<60?mk((rm)+' s → '+(rm+5)+' s','Toutes les séries sont tenues.','Surcharge progressive, ACSM 2009',{reps:rm+5}):mk('Passe à une variante plus dure','60 s sont tenues : lève un pied ou un bras plutôt que d’allonger encore.','Surcharge progressive, ACSM 2009',{reps:30});
@@ -319,11 +323,11 @@ function exemple(){
   const k0={a1:14.5,a2:17.5,a3:8.5,a4:10,a5:7,a6:5.5,b1:16,b2:17.5,b3:8.5,b4:22,b5:14.5,c1:13,c3:10,c4:13,c5:4};
   const jours={A:0,B:2,C:5},durs=[38,46,48,36,52],rp=[4,5,6,4,7];
   const faire=(w,s)=>{const sem=S.semaines[w],d=plus(S.debut,w*7+jours[s]);
-    const l={id:S.n++,t:'m',d,s,sem:clone(sem),dur:(durs[w]||50)+'ABC'.indexOf(s)*2,rpe:rp[w]||6,ex:S.seances[s].map((x,i)=>{
+    const l={id:nid(),t:'m',d,s,sem:clone(sem),dur:(durs[w]||50)+'ABC'.indexOf(s)*2,rpe:rp[w]||6,ex:S.seances[s].map((x,i)=>{
       const kg=charge(x.type)?cran(k0[x.id]+(sem.p==='H'?4.5:w>1?1.5:0)):null, r=x.type==='sec'?30+w*5:sem.p==='E'?15+w:(i%3===0?12:i%3===1?10:9);
       return{id:x.id,nom:x.nom,type:x.type,prevu:sem.s,s:Array.from({length:sem.s},()=>({r,kg}))}})};
     S.logs.push(l);noterCible(l);return l};
-  const course=(w,j,m,k,r)=>S.logs.push({id:S.n++,t:'c',d:plus(S.debut,w*7+j),dur:m,km:k,rpe:r});
+  const course=(w,j,m,k,r)=>S.logs.push({id:nid(),t:'c',d:plus(S.debut,w*7+j),dur:m,km:k,rpe:r});
   for(let w=0;w<5;w++){for(const s of'ABC')faire(w,s);course(w,1,34+w*2,6+w*.4,3);course(w,6,42+w*3,7.5+w*.5,4)}
   for(const l of S.logs.filter(l=>l.t==='m'&&iSem(l.d)===4))genConseils(l);
   const j=ecart(L,auj());
@@ -374,10 +378,11 @@ function vSemaine(){
   ${al?`<p class="pan">${al}</p>`:''}
   ${aplacer.length&&futur?`<div class="rang"><span>${place?'Touche maintenant un jour :':'À placer :'}</span>${aplacer.map(s=>`<button class="chip" aria-pressed="${place===s}" data-a="chip" data-v="${s}">${NOMS[s]}</button>`).join('')}</div>`:''}
   <div class="duo"><div class="pile"><section class="pan">${act}<button class="plein course" data-a="course">${COUR}J'ai couru</button></section>
+  ${compte?'':`<section class="pan"><h3>${S.exemple?'Ceci est un exemple':'Garde tes séances en ligne'}</h3><p class="mut">${S.exemple?'Les séances affichées sont inventées. ':''}Connecte-toi pour retrouver tes séances sur ton iPhone et ton Mac.</p><button data-a="connexion">Me connecter</button></section>`}
   ${rates.map(d=>`<section class="pan"><h3>${NOMS[S.plan[d]]} du ${nj(d)} ${court(d)} n'a pas été faite</h3><p class="mut">Tu décides : la reporter ou la sauter.</p><div class="rang"><button class="go" data-a="report" data-v="${d}">Reporter</button><button data-a="saute" data-v="${d}">Sauter</button></div></section>`).join('')}
   ${sansRpe.map(l=>`<section class="pan"><h3>RPE à noter</h3><p class="mut">${l.t==='c'?'Course':NOMS[l.s]} du ${nj(l.d)}</p><button data-a="rpe" data-v="${l.id}">Noter mon effort</button></section>`).join('')}</div>
   ${vConseils()}</div>
-  <p class="essai pt mut">Version d'essai${S.exemple?' avec des séances inventées':''}. Tes données restent sur cet appareil.${S.exemple?'<br><button class="lien" data-a="zero">Repartir de zéro</button>':''}</p>`;
+  ${compte?`<p class="essai pt mut"><span id="sync">${PHRASES[etatSync]}</span><br><button class="lien" id="resync" data-a="connexion"${etatSync==='expire'?'':' hidden'}>Me reconnecter</button></p>`:`<p class="essai pt mut">Tes données restent sur cet appareil.${S.exemple?'<br><button class="lien" data-a="zero">Repartir de zéro</button>':''}</p>`}`;
 }
 
 // ---------- écran Séance ----------
@@ -430,7 +435,7 @@ function vProgramme(){
   <div class="trio">${['A','B','C'].map((k,m)=>`<section class="pan cons sea${k===v?' vu':''}" data-gl="sea" data-g="${'ABC'[m+1]??''}" data-d="${'ABC'[m-1]??''}" aria-label="${NOMS[k]}"><div class="entete"><h2>${NOMS[k]}</h2></div>${S.seances[k].map(x=>ligneEx(k,x)).join('')}<button class="cs aj" data-a="exo" data-v="${k}."><span>Ajouter un exercice</span>${PLUS}</button></section>`).join('')}</div></div>
   <div class="duo"><section class="pan"><h2>Équilibre de la semaine</h2><p class="${manque.length?'':'mut'}">${manque.length?manque.join(', ')+' : moins de 2 séances par semaine. Ajoute un exercice.':'Chaque grand groupe travaille au moins 2 fois.'}</p>
   <div class="equi"><div aria-hidden="true"><small></small><small>Haut</small><small>Bas</small><small>Corps</small><small></small></div>${GRANDS.map(g=>{const o=ou(g);return`<div role="img" aria-label="${g} : ${o.length} séance${o.length>1?'s':''}${o.length?', '+o.map(k=>NOMS[k]).join(' et '):''}"><span>${g}</span>${['A','B','C'].map(k=>`<i class="${o.includes(k)?'on':''}"></i>`).join('')}<b>${o.length}×</b></div>`}).join('')}</div></section>
-  <section class="pan cons"><div class="entete"><h2>Réglages</h2></div><label class="cs"><span>Début<small>Toujours un lundi</small></span><input type="date" id="debut" data-c="debut" value="${S.debut}"></label><button class="cs" data-a="ex"><span>Recharger l'exemple</span><span class="chev">${CHEVD}</span></button><button class="cs" data-a="zero"><span>Repartir de zéro</span><span class="chev">${CHEVD}</span></button></section></div>`;
+  <section class="pan cons"><div class="entete"><h2>Réglages</h2></div><label class="cs"><span>Début<small>Toujours un lundi</small></span><input type="date" id="debut" data-c="debut" value="${S.debut}"></label>${compte?`<button class="cs" data-a="deconnexion"><span>Mon compte<small>${esc(compte.mail)}</small></span><span class="chev">${CHEVD}</span></button>`:`<button class="cs" data-a="connexion"><span>Me connecter</span><span class="chev">${CHEVD}</span></button><button class="cs" data-a="ex"><span>Recharger l'exemple</span><span class="chev">${CHEVD}</span></button>`}<button class="cs" data-a="zero"><span>Repartir de zéro</span><span class="chev">${CHEVD}</span></button></section></div>`;
 }
 
 // ---------- écran Progression ----------
@@ -667,9 +672,107 @@ function fJour(d){
   fen(nj(d)[0].toUpperCase()+nj(d).slice(1)+' '+court(d),`<label>Séance à placer<select name="s" id="fs">${opts(NOMS)}</select></label>`,'Placer',v=>{S.plan[d]=v.s;maj()});
 }
 const jDispo=d=>{const m=d<auj()?auj():lundi(d)<auj()?auj():lundi(d);return Array.from({length:10},(_,i)=>plus(m,i)).filter(x=>x!==d&&!S.plan[x])};
-function fCourse(d=auj()){fen("J'ai couru",`<label>Jour<input type="date" name="d" id="fd" value="${d}" max="${auj()}" required></label>${champDuree(derC()?.dur||30)}${champKm(null)}<p class="pt mut">Plus tard, Garmin remplira la durée et la distance. Il ne te restera que la note d’effort.</p>`,'Enregistrer',v=>{const l={id:S.n++,t:'c',d:v.d,km:+v.km||null,dur:duree(v),rpe:null};S.logs.push(l);maj();fRpe(l,true);return false})}
+function fCourse(d=auj()){fen("J'ai couru",`<label>Jour<input type="date" name="d" id="fd" value="${d}" max="${auj()}" required></label>${champDuree(derC()?.dur||30)}${champKm(null)}<p class="pt mut">Plus tard, Garmin remplira la durée et la distance. Il ne te restera que la note d’effort.</p>`,'Enregistrer',v=>{const l={id:nid(),t:'c',d:v.d,km:+v.km||null,dur:duree(v),rpe:null};S.logs.push(l);maj();fRpe(l,true);return false})}
 function fLog(l){const det=l.t==='m'?`<div class="pt">${l.ex.filter(x=>x.s.length).map(x=>`<div>${esc(x.nom)} : <span class="mut">${x.s.map(s=>s.r+(s.kg?' × '+fr(s.kg)+' kg':x.type==='sec'?' s':'')).join(', ')}</span></div>`).join('')}</div>`:'';
   fen((l.t==='c'?'Course':NOMS[l.s])+', '+nj(l.d)+' '+court(l.d),det+champDuree(l.dur)+(l.t==='c'?champKm(l.km):'')+`<button type="button" class="effort" data-a="effort">${l.rpe==null?'<i></i><span>Noter ton effort</span>':`<i style="background:${RPE_COULEURS[l.rpe]}"></i><span>RPE ${l.rpe}<small>${rpeMot(l.rpe)}</small></span>`}<span class="chev">${CHEVD}</span></button>`,'Enregistrer',(v,b)=>{if(b==='suppr'){fen(l.t==='c'?'Supprimer cette course ?':'Supprimer cette séance ?',l.t==='c'?'<p>Elle sort de ton historique et de ta charge de la semaine.</p>':`<p>Elle sort de ton historique et de tes courbes.${Object.keys(l.avant||{}).some(i=>S.cible[i]?.log===l.id)?' Les charges qu’elle avait changées reviennent à leur valeur d’avant.':''}</p>`,'Supprimer',()=>{effacer(l);maj()},ANNULER);return false}l.dur=duree(v);if(l.t==='c')l.km=+v.km||null;maj();if(b==='effort'){fRpe(l);return false}},'<button value="suppr" formnovalidate>Supprimer</button>')}
+
+// ---------- compte et synchronisation (Supabase) ----------
+// Clé publique, faite pour être visible : sans connexion elle n'ouvre rien, les règles de la base (RLS) protègent chaque ligne.
+const SB='https://xfcsugixksvpkpzvkako.supabase.co', SBK='sb_publishable_yJ2KGv0kzTFI6HQAhH-Ejg_yRJo02H4';
+const K_COMPTE='cadence-compte', K_BASE='cadence-base', K_AVANT='cadence-avant';
+let compte=relire(K_COMPTE), base=relire(K_BASE); // base : dernier état commun avec la base en ligne {id, version, donnees}
+let etatSync='attente', enSync=null, aRefaire=false, minuteur=0;
+const PHRASES={ok:'Tes séances sont enregistrées en ligne.',attente:'Enregistrement en ligne…',hors:'Pas de connexion internet. Tes changements partiront plus tard.',expire:'Ta connexion a expiré. Tes changements restent sur cet appareil.',panne:'La base en ligne ne répond pas bien. Tes changements restent sur cet appareil.'};
+function dire(e){etatSync=e;const z=$('sync'),b=$('resync');if(z)z.textContent=PHRASES[e];if(b)b.hidden=e!=='expire'}
+// même texte pour deux objets égaux, quel que soit l'ordre des clés
+const texte=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
+// b : état commun, l : cet appareil, d : la base en ligne. Garde les changements des deux côtés ; au même endroit, cet appareil gagne.
+function fusion3(b,l,d){
+  const tb=texte(b),tl=texte(l),td=texte(d);if(tl===tb)return d;if(td===tb||tl===td)return l;
+  const o=x=>x&&typeof x==='object'&&!Array.isArray(x), ids=x=>Array.isArray(x)&&x.every(y=>o(y)&&y.id!=null);
+  if(o(l)&&o(d)){const q={};for(const k of new Set([...Object.keys(l),...Object.keys(d)])){const v=fusion3(o(b)?b[k]:undefined,l[k],d[k]);if(v!==undefined)q[k]=v}return q}
+  if(ids(l)&&ids(d)){const m=x=>new Map((ids(x)?x:[]).map(y=>[y.id,y])),B=m(b),L=m(l),D=m(d);return[...new Set([...L.keys(),...D.keys()])].map(k=>fusion3(B.get(k),L.get(k),D.get(k))).filter(x=>x!==undefined)}
+  return l===undefined?d:l;
+}
+const appel=(u,o)=>fetch(SB+u,{...o,signal:AbortSignal.timeout?.(15000)});
+const souci=(code,quoi)=>Object.assign(new Error(quoi||'http '+code),{code,quoi});
+async function jeton(type,corps){
+  const q=await appel('/auth/v1/token?grant_type='+type,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(corps)}), j=await q.json().catch(()=>({}));
+  if(!q.ok)throw souci(q.status,j.error_code);
+  compte={acces:j.access_token,relance:j.refresh_token,fin:Date.now()+j.expires_in*1000,id:j.user.id,mail:j.user.email};ranger(K_COMPTE,compte);
+}
+let relance=null;
+function frais(){
+  if(compte.fin-Date.now()>6e4)return;
+  const c=relire(K_COMPTE);if(c?.id===compte.id&&c.fin-Date.now()>6e4){compte=c;return} // déjà relancé par un autre onglet
+  return relance??=jeton('refresh_token',{refresh_token:compte.relance}).catch(x=>{throw x.code>=400&&x.code<500&&x.code!==429?souci(401,'expire'):x}).finally(()=>{relance=null});
+}
+async function api(chemin,opt={},bis){
+  await frais();
+  const q=await appel('/rest/v1/'+chemin,{...opt,cache:'no-store',headers:{apikey:SBK,Authorization:'Bearer '+compte.acces,'Content-Type':'application/json',...opt.headers}});
+  if(q.status===401&&!bis){compte.fin=0;ranger(K_COMPTE,compte);return api(chemin,opt,true)}
+  if(!q.ok)throw souci(q.status);
+  return q.json();
+}
+const RENDRE={Prefer:'return=representation'};
+// S d'abord, base ensuite : si l'appli est coupée entre les deux, on refait juste une fusion
+// clone : S et base ne doivent jamais partager un objet, sinon un changement passe pour déjà envoyé
+function adopter(n,b){S=clone(n);ranger(CLE,S);base=b;ranger(K_BASE,base);rendre()}
+async function echanger(){
+  for(let essai=0;essai<5;essai++){
+    let v=(await api('etat?select=version'))[0]?.version;
+    if(v==null){const env=clone(S),x=await api('etat?select=version',{method:'POST',headers:RENDRE,body:JSON.stringify({donnees:env})});base={id:compte.id,version:x[0].version,donnees:env};ranger(K_BASE,base)}
+    else if(v!==base?.version){
+      const d=(await api('etat?select=version,donnees'))[0];
+      if($('dlg').open){aRefaire=true;return'attente'} // une fenêtre est ouverte sur une séance : on attend qu'elle se ferme
+      adopter(fusion3(base?.donnees,S,d.donnees),{id:compte.id,version:d.version,donnees:d.donnees});
+    }
+    if(texte(S)===texte(base.donnees))return;
+    const env=clone(S),x=await api('etat?select=version&user_id=eq.'+compte.id+'&version=eq.'+base.version,{method:'PATCH',headers:RENDRE,body:JSON.stringify({donnees:env})});
+    if(x.length){base={id:compte.id,version:x[0].version,donnees:env};ranger(K_BASE,base);if(texte(S)===texte(env))return}
+  }
+  aRefaire=true;return'attente';
+}
+function synchro(){
+  clearTimeout(minuteur);if(!compte||base?.id!==compte.id)return Promise.resolve();
+  if(enSync){aRefaire=true;return enSync}
+  return enSync=echanger().then(e=>dire(e||'ok'),x=>dire(x.quoi==='expire'||x.code===401?'expire':x.code?'panne':'hors')).finally(()=>{enSync=null;if(aRefaire&&!$('dlg').open){aRefaire=false;planifier()}});
+}
+function planifier(){if(!compte||base?.id!==compte.id)return;clearTimeout(minuteur);minuteur=setTimeout(synchro,1500);if(etatSync==='ok')dire('attente')}
+const vierge=()=>S.exemple||(!S.logs.length&&!S.encours);
+function fConnexion(){
+  fen('Me connecter',`<label>Adresse e-mail<input type="email" name="mail" id="fmail" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(compte?.mail||'')}" required></label><label>Mot de passe<input type="password" name="mdp" id="fmdp" autocomplete="current-password" required></label><p id="souci" role="alert" hidden></p>`,'Me connecter',v=>{connecter(v.mail.trim(),v.mdp);return false});
+}
+async function connecter(mail,mdp){
+  const b=$('df').querySelector('.go'), z=$('souci'), rate=m=>{b.disabled=false;b.textContent='Me connecter';z.textContent=m;z.hidden=false;mesurer()};
+  b.disabled=true;b.textContent='Connexion…';z.hidden=true;
+  try{
+    await jeton('password',{email:mail,password:mdp});
+    if(base&&base.id===compte.id){fermer();synchro();rendre();return} // même compte : on reprend où on en était
+    const d=(await api('etat?select=version,donnees'))[0];
+    ranger(K_AVANT,S);
+    const lier=garder=>{if(!garder)S=vide();S.exemple=false;base={id:compte.id,version:-1,donnees:null};ranger(CLE,S);ranger(K_BASE,base);lu=lundi(auj());rendre()};
+    const prendre=()=>{lu=lundi(auj());adopter(d.donnees,{id:compte.id,version:d.version,donnees:d.donnees});dire('ok')};
+    if(d&&vierge()){prendre();fermer()}
+    else if(d)fen('Quelles séances garder ?','<p>Ton compte contient déjà des séances, et cet appareil aussi.</p>','Celles de mon compte',(f,q)=>{if(q==='ici'){lier(true);base.version=d.version;base.donnees=d.donnees;ranger(K_BASE,base)}else prendre();setTimeout(synchro)},'<button value="ici">Celles de cet appareil</button>');
+    else if(!S.exemple&&vierge()){lier(true);fermer();synchro()}
+    else fen('On démarre avec quoi ?',S.exemple?'<p>Cet appareil contient l’exemple, avec des séances inventées. Repars de zéro pour noter tes vraies séances : le programme de 12 semaines démarre ce lundi.</p>':'<p>Cet appareil contient déjà des séances. Tu peux les envoyer dans ton compte.</p>',S.exemple?'Repartir de zéro':'Garder mes séances',(f,q)=>{lier(q==='ok'?!S.exemple:S.exemple);setTimeout(synchro)},S.exemple?'<button value="autre">Garder ce qui est affiché</button>':'<button value="autre">Repartir de zéro</button>');
+  }catch(x){rate(x.quoi==='invalid_credentials'?'E-mail ou mot de passe incorrect.':x.code===429?'Trop d’essais. Attends une minute.':x.code?'La connexion a échoué. Réessaie dans un instant.':'Pas de connexion internet.')}
+}
+function deconnecter(){
+  const reste=base&&texte(S)!==texte(base.donnees);
+  fen('Te déconnecter ?',reste?'<p>Des changements ne sont pas encore partis en ligne. Si tu te déconnectes maintenant, ils seront perdus.</p>':'<p>Tes séances restent dans ton compte. Elles disparaissent de cet appareil jusqu’à ta prochaine connexion.</p>','Me déconnecter',()=>{
+    const a=compte.acces;clearTimeout(minuteur);compte=base=null;ranger(K_COMPTE,null);ranger(K_BASE,null);ranger(CLE,null);exemple();lu=lundi(auj());setTimeout(()=>aller('semaine'));
+    appel('/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a}}).catch(()=>{});
+  },ANNULER);
+}
+// deux onglets ouverts : ils partagent la même mémoire
+addEventListener('storage',ev=>{if(![CLE,K_BASE,K_COMPTE].includes(ev.key)||$('dlg').open)return;compte=relire(K_COMPTE);base=relire(K_BASE);const n=relire(CLE);if(n?.v===1){S=n;rendre()}});
+// connexion fermée sans choisir quelles séances garder : on reste déconnecté
+const sansChoix=()=>{if(compte&&base?.id!==compte.id){compte=null;ranger(K_COMPTE,null);return true}};
+$('dlg').addEventListener('close',()=>{if(sansChoix())rendre();if(aRefaire){aRefaire=false;planifier()}});
+document.addEventListener('visibilitychange',()=>{synchro()});addEventListener('online',()=>synchro());
+setInterval(()=>{if(!document.hidden)synchro()},12e4);
 
 // ---------- séance ----------
 function demarrer(s){
@@ -681,7 +784,7 @@ function demarrer(s){
 function finir(){
   const E=S.encours, d0=iso(new Date(E.t0)), reste=E.ex.flatMap(x=>x.s).filter(s=>!s.ok).length, min=Math.max(1,Math.min(180,Math.round((Date.now()-E.t0)/6e4)));
   fen('Séance terminée',`${reste?`<p>${reste} série${reste>1?'s ne sont':' n’est'} pas validée${reste>1?'s':''}. Elles ne seront pas comptées.</p>`:''}${d0===auj()?'':`<label>Jour de la séance<input type="date" name="d" id="fd" value="${d0}" min="${d0}" max="${auj()}" required></label>`}${champDuree(min)}<p class="pt mut">Ensuite, tu notes ton effort. Ton cours conseille de le faire 30 minutes après la séance : tu peux choisir « Noter plus tard ».</p>`,'Enregistrer',v=>{
-    const d=v.d||d0, l={id:S.n++,t:'m',d,s:E.s,sem:E.sem,ex:E.ex.map(x=>({id:x.id,nom:x.nom,type:x.type,prevu:x.s.length,s:x.s.filter(s=>s.ok).map(s=>({r:s.r,kg:s.kg}))}))};
+    const d=v.d||d0, l={id:nid(),t:'m',d,s:E.s,sem:E.sem,ex:E.ex.map(x=>({id:x.id,nom:x.nom,type:x.type,prevu:x.s.length,s:x.s.filter(s=>s.ok).map(s=>({r:s.r,kg:s.kg}))}))};
     l.dur=duree(v);l.rpe=null;S.logs.push(l);
     if(S.plan[d]===E.s)delete S.plan[d];else{const p=Object.keys(S.plan).sort().find(x=>S.plan[x]===E.s&&lundi(x)===lundi(d));if(p)delete S.plan[p]}
     noterCible(l);genConseils(l);S.encours=null;lu=lundi(auj());sauver();aller('semaine');fRpe(l,true);return false});
@@ -736,9 +839,10 @@ const A={
   exo:v=>{const[s,id]=v.split('.'),L=S.seances[s],k=L.findIndex(x=>x.id===id),x=L[k]||{nom:'',g:GR[0],type:'halt2',m:''},c=S.cible[id]||{}, k0=id?cible(x,semDe(auj())).kg:null;
     fen(id?'Modifier l’exercice':'Ajouter un exercice',`<label>Nom<input name="nom" id="fnom" value="${esc(x.nom)}" maxlength="60" required></label><div class="deux"><label>Groupe<select name="g" id="fg">${opts(Object.fromEntries(GR.map(g=>[g,g])),x.g)}</select></label><label>Matériel<select name="type" id="ftype" data-c="type">${opts(TYPES,x.type)}</select></label></div><div class="deux"><label>Méthode<select name="m" id="fm">${opts(METH,x.m)}</select></label><label id="lkg"${charge(x.type)?'':' hidden'}>Charge<select name="kg" id="fkg"><option value="">À choisir</option>${POIDS.map(p=>`<option value="${p}"${p===k0?' selected':''}>${fr(p)} kg</option>`).join('')}</select></label></div><p class="pt mut">Méthode 3-7 : 3, 4, 5, 6 puis 7 reps avec 15 s de repos, à 70-75 % (Laurent et al. 2018). Réserve-la à un seul exercice, en hypertrophie et avec haltères. Descente lente : 3 s, plus de courbatures.</p>`,'Enregistrer',(f,b)=>{
       if(b==='suppr'){fen('Supprimer cet exercice ?',`<p>« ${esc(x.nom)} » sort de la séance ${NOMS[s]} et de l’écran Progression. Tes séances passées restent dans l’historique.</p>`,'Supprimer',()=>{L.splice(k,1);S.conseils=S.conseils.filter(y=>y.ex!==id);maj()},ANNULER);return false}
-      if(b==='haut'){if(k>0)[L[k-1],L[k]]=[L[k],L[k-1]]}else{const nom=f.nom.trim();if(!nom)return false;const n={id:id||'x'+S.n++,nom,g:f.g,type:f.type,m:f.m};if(id)L[k]=n;else L.push(n);const kg=charge(f.type)&&f.kg?+f.kg:null,se=semDe(auj());if(id&&fam(f.type)!==fam(x.type)){S.cible[id]={kg,p:se.p};S.conseils=S.conseils.filter(y=>y.ex!==id)}else if(kg!==k0)S.cible[n.id]={kg,reps:c.p===se.p&&c.reps?c.reps:se.min,p:se.p}}
+      if(b==='haut'){if(k>0)[L[k-1],L[k]]=[L[k],L[k-1]]}else{const nom=f.nom.trim();if(!nom)return false;const n={id:id||'x'+nid(),nom,g:f.g,type:f.type,m:f.m};if(id)L[k]=n;else L.push(n);const kg=charge(f.type)&&f.kg?+f.kg:null,se=semDe(auj());if(id&&fam(f.type)!==fam(x.type)){S.cible[id]={kg,p:se.p};S.conseils=S.conseils.filter(y=>y.ex!==id)}else if(kg!==k0)S.cible[n.id]={kg,reps:c.p===se.p&&c.reps?c.reps:se.min,p:se.p}}
       maj()},id?'<button value="haut" formnovalidate>Monter</button>'+(L.length>1?'<button value="suppr" formnovalidate>Supprimer</button>':''):'')},
-  zero:()=>fen('Repartir de zéro ?','<p>Toutes les séances, les charges et les modifications du programme de cet essai seront effacées. Le programme de 12 semaines démarre ce lundi.</p>','Tout effacer',()=>{S=vide();lu=lundi(auj());place=null;sauver();setTimeout(()=>aller('semaine'))},ANNULER),
+  connexion:fConnexion, deconnexion:deconnecter,
+  zero:()=>fen('Repartir de zéro ?','<p>Toutes les séances, les charges et les modifications du programme seront effacées'+(compte?', sur tous tes appareils':'')+'. Le programme de 12 semaines démarre ce lundi.</p>','Tout effacer',()=>{S=vide();lu=lundi(auj());place=null;sauver();setTimeout(()=>aller('semaine'))},ANNULER),
   ex:()=>fen('Recharger l’exemple ?','<p>Tes données d’essai seront remplacées par des séances inventées.</p>','Remplacer',()=>{exemple();lu=lundi(auj());sauver();setTimeout(()=>aller('semaine'))},ANNULER)
 };
 // + et − : un appui long fait défiler les chiffres
@@ -762,8 +866,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)battre()})
 function start(d){
   try{S=JSON.parse(localStorage.getItem(CLE))}catch(x){}
   if(d?.v===1)S=d;
-  if(!S||S.v!==1)exemple();
-  rendre();
+  sansChoix();
+  if(!S||S.v!==1){if(compte)S=vide();else exemple()}
+  rendre();synchro();
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
