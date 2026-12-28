@@ -26,7 +26,7 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 - Hébergement : GitHub Pages, depuis le dépôt public `tominuww/cadence-app` (branche `main`, dossier racine).
 - Style sobre façon Apple : police du système, grands titres, barre du bas en icônes, fenêtres qui montent du bas et se ferment en glissant.
 - Séance en liste : l'exercice en cours est ouvert, les autres sont repliés, le suivant s'ouvre tout seul.
-- Refonte du visuel par étapes : base, Séance, Semaine et Programme faites ; reste Progression.
+- Refonte du visuel terminée : base, Séance, Semaine, Programme et Progression.
 
 ## Choix de Claude, à faire confirmer
 - Les exercices de chaque séance. Aucun n'utilise encore les élastiques.
@@ -55,7 +55,9 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 - En ligne : https://tominuww.github.io/cadence-app/. Un envoi sur `main` met la page à jour en quelques minutes.
 - Installé sur l'écran d'accueil de l'iPhone de Tom, le nom « Cadence » s'affiche sous l'icône.
 - L'outil enregistre dans `localStorage` (clé `muscu-essai-v1`, objet `S`), sans synchronisation. Au premier lancement, il affiche des séances inventées.
-- Base, Séance, Semaine et Programme refaits, testés dans Chrome au format iPhone, pas encore sur l'iPhone.
+- Tous les écrans sont refaits et testés dans Chrome au format iPhone, pas encore sur l'iPhone.
+- Progression : pour les exercices en reps, la comparaison reste dans une même phase (la cible baisse en hypertrophie, ce n'est pas une régression).
+- Graphiques : vert et turquoise sont proches quand ils se touchent, donc toujours ajouter une icône et un chiffre.
 
 ## Prochaines étapes
 1. Recueillir les retours de Tom sur la version d'essai et corriger.

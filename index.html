@@ -152,13 +152,29 @@ label.cs{grid-template-columns:minmax(0,1fr) auto;color:var(--ink);font-size:17p
 .pas input{border:0;background:none;padding:0;text-align:center;font:600 21px var(--chif);min-height:48px;-moz-appearance:textfield;appearance:textfield}.pas input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 @media(prefers-reduced-motion:reduce){.seg::before,.sem span{transition:none}}
 /* progression */
-.barres{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(4px,1vw,12px);align-items:end;height:200px}
-.barres div{display:grid;align-content:end;height:100%;text-align:center;font-size:13px;color:var(--mut)}
-.barres i{display:block;background:var(--v)}.barres i.c{background:var(--t);margin-bottom:2px;border-radius:6px 6px 0 0}.barres i.haut{border-radius:6px 6px 0 0}
-#courbe{width:100%;height:220px;display:block}
-.trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.trois .num{font-size:40px}
-.log{display:flex;gap:10px;align-items:center;border-top:1px solid var(--gris);padding:10px 0}.log>span:nth-child(2){flex:1}
-.pastille{width:14px;height:14px;border-radius:4px;background:var(--v);flex:none}.pastille.c{background:var(--t)}
+.hero{display:grid;gap:2px}.hero b{font:700 40px/1.1 var(--chif);letter-spacing:-.025em}.hero b small{font-size:22px;font-weight:600;letter-spacing:0;color:var(--mut)}
+.hero .surtitre{color:var(--mut)}
+#choix{font-weight:600}
+.graph{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:default}.graph.lig{height:196px}.graph.bar{min-height:176px}.etire{align-content:stretch;grid-template-rows:auto auto minmax(176px,1fr)}
+.plot{position:absolute;inset:10px 46px 26px 16px}.graph.bar .plot{inset:10px 50px 26px 0}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.plot path{vector-effect:non-scaling-stroke}
+.gr{position:absolute;left:-16px;right:0;height:1px;background:var(--gris)}.graph.bar .gr{left:0}.gr.base{background:var(--trait)}
+.gr span{position:absolute;left:calc(100% + 10px);top:-9px;font:500 13px/18px var(--chif);font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.point,.col{position:absolute;padding:0;min-height:0;background:none;border-radius:8px}.point:active,.col:active{transform:none;background:none}
+.point{top:-10px;bottom:-26px;width:max(26px,var(--l));margin-left:calc(max(26px,var(--l))/-2)}
+.point i{position:absolute;left:50%;top:calc(10px + (100% - 36px)*var(--y));width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--v);box-shadow:0 0 0 2px var(--pan)}
+.point[aria-pressed=true]::before{content:"";position:absolute;left:50%;top:0;bottom:26px;width:1px;background:var(--mut)}.point[aria-pressed=true] i{width:13px;height:13px;margin:-6.5px;background:var(--ink)}
+.point small,.col small{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:500 13px/18px var(--chif);color:var(--mut);white-space:nowrap}.point[aria-pressed=true] small,.col[aria-pressed=true] small{color:var(--ink);font-weight:600}
+.col{top:-10px;bottom:-26px}.col span{position:absolute;inset:10px 0 26px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.col[aria-pressed=true]::before{content:"";position:absolute;inset:0 1px 26px;border-radius:8px 8px 0 0;background:var(--gris)}
+.col i{flex:none;box-sizing:border-box;width:min(22px,64%);background:var(--v);border-radius:0;transition:height .3s cubic-bezier(.32,.72,0,1)}.col i.c{background:var(--t) padding-box;border-bottom:2px solid transparent}.col i:first-child{border-radius:4px 4px 0 0}
+.lect{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:end}.leg2{display:grid;gap:4px}.leg2 div{display:grid;grid-template-columns:20px auto auto;gap:8px;align-items:center;font-size:15px}.leg2 span{color:var(--mut)}.leg2 b{justify-self:end;font:600 16px var(--chif);font-variant-numeric:tabular-nums}.leg2 svg{width:20px;display:block;color:var(--v)}.leg2 .c svg{color:var(--t)}
+.tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.tuile{background:var(--pan);border-radius:20px;padding:16px;text-align:left;display:grid;gap:8px;align-content:start;font-weight:400}.tuile>small{font-size:15px;color:var(--mut)}.tuile>b{font:700 32px/1.1 var(--chif);letter-spacing:-.02em}
+.tuile p{font-size:15px;font-weight:600;display:flex;gap:6px;align-items:center}.tuile p svg{width:17px;flex:none}.tuile p.bien svg{color:var(--v)}
+.jauge{position:relative;height:6px;border-radius:3px;background:var(--gris);margin:4px 0 18px}.jauge i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--v)}.jauge.haut i{background:var(--ink)}
+.jauge u{position:absolute;top:-4px;width:2px;height:14px;margin-left:-1px;background:var(--mut);border-radius:1px}.jauge span{position:absolute;top:13px;transform:translateX(-50%);font-size:13px;color:var(--mut);white-space:nowrap}
+.cs.hist{grid-template-columns:22px minmax(0,1fr) auto 18px}.cs.hist>svg{width:22px;color:var(--v)}.cs.hist.c>svg{color:var(--t)}
+.cs em.vif{color:var(--v);font-weight:600}
 /* fenêtres : montent du bas, se ferment en glissant */
 dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);overflow:hidden}dialog::backdrop{background:none}
 #voile{position:absolute;inset:0;background:#000;opacity:0;touch-action:none}
@@ -379,7 +395,7 @@ function vProgramme(){
   const phases=['E','H'].map(p=>({p,l:S.semaines.map((x,k)=>({...x,k})).filter(x=>x.p===p)}));
   const barre=x=>`<button class="sem${x.k<w?' passe':x.k===w?' ici':''}${x.k===i?' vu':''}" data-a="voir" data-v="${x.k}" aria-pressed="${x.k===i}" aria-label="Semaine ${x.k+1}, ${PH[x.p]}, ${x.s} séries${x.leg?', allégée':''}"><span style="height:${26+x.s/mx*84}px">${x.s}</span><small>${x.k+1}</small></button>`;
   return`<div><h1>Programme</h1><p class="mut sous"><span><i>12 semaines</i> <i>3 séances par semaine</i></span></p></div>
-  <section class="pan"><div class="sems">${phases.map(f=>`<div class="ph" style="--n:${f.l.length}"><div>${f.l.map(barre).join('')}</div><small>${f.p==='E'?'Endurance':'Hypertrophie'}</small></div>`).join('')}</div>
+  <section class="pan"><div class="sems" data-parc>${phases.map(f=>`<div class="ph" style="--n:${f.l.length}"><div>${f.l.map(barre).join('')}</div><small>${f.p==='E'?'Endurance':'Hypertrophie'}</small></div>`).join('')}</div>
   <div class="detail"><div><p class="surtitre${i===w?'':' autre'}">${i===w?'Cette semaine':court(L)+' au '+court(plus(L,6))}</p><h2>Semaine ${i+1}${s.leg?', allégée':''}</h2></div><button data-a="sem" data-v="${i}" aria-label="Modifier la semaine ${i+1}">Modifier</button></div>
   <div class="chiffres"><div><b>${s.s}</b><small>série${s.s>1?'s':''}</small></div><div><b>${s.min===s.max?s.min:s.min+' à '+s.max}</b><small>reps</small></div><div><b>${s.repos} s</b><small>de repos</small></div></div>
   <button class="lien" data-a="pourquoi">Pourquoi ce découpage ?</button></section>
@@ -397,27 +413,52 @@ function indic(){
   const et=Math.sqrt(a.j.reduce((q,x)=>q+(x-moy)**2,0)/6), chr=(t(s[1])+t(s[2])+t(s[3]))/3;
   return{ce:t(a),mono:t(a)&&et?moy/et:null,ratio:t(a)&&s.slice(1).every(x=>t(x)>0)?t(a)/chr:null};
 }
+let ptV=null, chV=null, tousH=false; // point et semaine regardés, historique déplié
+// En reps, on ne compare que dans la même phase : la cible baisse en hypertrophie, ce n'est pas une régression.
+// graduations rondes, 3 ou 4 lignes
+function gradue(lo,hi,zero){
+  if(zero)lo=0;else if(lo===hi){lo-=1;hi+=1}
+  let p=1;for(const q of[.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000])if((p=q,Math.ceil(hi/q-1e-9)-Math.floor(lo/q+1e-9)<=3))break;
+  const a=Math.floor(lo/p+1e-9)*p,b=Math.max(a+p,Math.ceil(hi/p-1e-9)*p);return{a,b,t:Array.from({length:Math.round((b-a)/p)+1},(_,i)=>a+i*p)};
+}
+const lignes=g=>g.t.map((v,i)=>`<div class="gr${i?'':' base'}" style="top:${100-(v-g.a)/(g.b-g.a)*100}%"><span>${fr(v)}</span></div>`).join('');
+const jm=d=>dt(d).getDate()+'/'+(dt(d).getMonth()+1);
+function suivi(x){
+  const k=charge(x.type);
+  return{u:k?'kg':x.type==='sec'?'s':'reps',P:logsEx(x.id).map(l=>{const q=l.ex.find(y=>y.id===x.id).s;return{d:l.d,p:l.sem?.p,y:k?Math.max(...q.map(z=>z.kg||0)):Math.max(...q.map(z=>z.r)),r:q.map(z=>z.r).join(', ')+(x.type==='sec'?' s':' reps')}}).slice(-12)};
+}
+function vExercice(dispo){
+  const x=dispo.find(y=>y.id===exo);if(!x)return'<section class="pan"><h2>Par exercice</h2><p class="mut">La courbe arrive après ta première séance de musculation.</p></section>';
+  const{u,P}=suivi(x), n=P.length, i=Math.min(ptV??n-1,n-1), z=P[i], ref=u==='reps'?P.find(q=>q.p===z.p):P[0], e=Math.round((z.y-ref.y)*10)/10, g=gradue(Math.min(...P.map(q=>q.y)),Math.max(...P.map(q=>q.y)));
+  const duree=ecart(P[0].d,P[n-1].d)||1, X=q=>n>1?ecart(P[0].d,q.d)/duree*100:50, Y=q=>1-(q.y-g.a)/(g.b-g.a), vus=new Set();
+  let der=1e9;for(let m=n-1;m>=0;m--)if(der-X(P[m])>=17){vus.add(m);der=X(P[m])}
+  const tr=P.map((q,m)=>(m?'L':'M')+X(q).toFixed(2)+' '+(Y(q)*100).toFixed(2)).join('');
+  return`<section class="pan"><h2>Par exercice</h2><select id="choix" data-c="exo" aria-label="Exercice">${['A','B','C'].map(k=>{const L=S.seances[k].filter(y=>dispo.includes(y));return L.length?`<optgroup label="${NOMS[k]}">${L.map(y=>`<option value="${y.id}"${y.id===exo?' selected':''}>${esc(y.nom)}</option>`).join('')}</optgroup>`:''}).join('')}</select>
+  <div class="hero" aria-live="polite"><p class="surtitre">${i===n-1?'Dernière séance, ':''}${court(z.d)}</p><b>${fr(z.y)} <small>${u}</small></b><p class="mut">${u==='kg'?z.r+'<br>':''}${n<2?'Une seule séance pour l’instant':z===ref?(i?'Première séance en '+PH[z.p].toLowerCase():'Première séance affichée'):e===0?'Stable depuis le '+court(ref.d):(e>0?'+ ':'− ')+fr(Math.abs(e))+' '+u+' depuis le '+court(ref.d)}</p></div>
+  <div class="graph lig" data-parc role="group" aria-label="${esc(x.nom)}, une valeur par séance"><div class="plot">${lignes(g)}${n>1?`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${tr}L${X(P[n-1])} 100L${X(P[0])} 100Z" fill="#2ecc71" fill-opacity=".1"/><path d="${tr}" fill="none" stroke="#2ecc71" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`:''}${P.map((q,m)=>`<button class="point" data-a="pt" data-v="${m}" aria-pressed="${m===i}" aria-label="${court(q.d)} : ${fr(q.y)} ${u}" style="left:${X(q)}%;--y:${Y(q)};--l:${100/Math.max(4,n)}%"><i></i>${vus.has(m)?`<small>${jm(q.d)}</small>`:''}</button>`).join('')}</div></div></section>`;
+}
+function vCharge(){
+  const L=lundi(auj()), ss=Array.from({length:8},(_,i)=>semCE(plus(L,-7*(7-i)))), t=x=>x.m+x.c, g=gradue(0,Math.max(100,...ss.map(t)),true);
+  const i=chV??(t(ss[7])?7:6), z=ss[i], H=v=>v/(g.b)*100;
+  return`<section class="pan etire"><h2>Charge par semaine</h2><div class="lect" aria-live="polite"><div class="hero"><p class="surtitre">${i===7?'Cette semaine':i===6?'Semaine passée':court(z.L)+' au '+court(plus(z.L,6))}</p><b>${fr(t(z),0)}</b><p class="mut">Durée × RPE</p></div>
+  <div class="leg2"><div>${HALT}<span>Musculation</span><b>${fr(z.m,0)}</b></div><div class="c">${COUR}<span>Course</span><b>${fr(z.c,0)}</b></div></div></div>
+  <div class="graph bar" data-parc role="group" aria-label="Charge des 8 dernières semaines"><div class="plot">${lignes(g)}${ss.map((x,m)=>`<button class="col" data-a="semc" data-v="${m}" aria-pressed="${m===i}" aria-label="Semaine du ${court(x.L)} : ${fr(t(x),0)}, musculation ${fr(x.m,0)}, course ${fr(x.c,0)}" style="left:${m*12.5}%;width:12.5%"><span>${x.c?`<i class="c" style="height:${H(x.c)}%"></i>`:''}${x.m?`<i style="height:${H(x.m)}%"></i>`:''}</span>${(7-m)%2===0?`<small>${jm(x.L)}</small>`:''}</button>`).join('')}</div></div></section>`;
+}
+const ATT=CHEVD.replace('m9 5 7 7-7 7','M12 4v10M12 19.500v.1');
+function tuile(quoi,nom,v,seuil,max,bien,mal){
+  const haut=v>seuil;
+  return`<button class="tuile" data-a="repere" data-v="${quoi}"><small>${nom}</small><b>${v==null?'—':fr(v,2)}</b><div class="jauge${haut?' haut':''}">${v==null?'':`<i style="width:${Math.min(100,v/max*100)}%"></i>`}<u style="left:${seuil/max*100}%"></u><span style="left:${seuil/max*100}%">seuil ${fr(seuil)}</span></div>${v==null?'<p class="mut">Pas encore de chiffre</p>':`<p class="${haut?'':'bien'}">${haut?ATT+mal:COCHE+bien}</p>`}</button>`;
+}
+function vHisto(){
+  const T=[...S.logs].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.id-a.id), reste=T.length-5, js=d=>dt(d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+  return`<section class="pan cons"><div class="entete"><h2>Historique</h2><span class="nb">${T.length}</span></div>${(tousH||reste<2?T:T.slice(0,5)).map(l=>`<button class="cs hist ${l.t}" data-a="rpe" data-v="${l.id}">${l.t==='c'?COUR:HALT}<span><b>${l.t==='c'?'Course'+(l.km?', '+fr(l.km)+' km':''):NOMS[l.s]}</b><small>${js(l.d)} · ${l.dur} min</small></span><em class="${l.rpe==null?'vif':''}">${l.rpe==null?'RPE à noter':'RPE '+l.rpe}</em><span class="chev">${CHEVD}</span></button>`).join('')}${reste>1?`<div class="pied"><button class="lien" data-a="toush" aria-expanded="${tousH}">${tousH?'Réduire la liste':'Voir les '+reste+' autres'}</button></div>`:''}</section>`;
+}
 function vProgression(){
-  const L=lundi(auj()), ss=Array.from({length:8},(_,i)=>semCE(plus(L,-7*(7-i)))), mx=Math.max(1,...ss.map(x=>x.m+x.c)), I=indic();
-  const dispo=tousEx().filter(x=>logsEx(x.id).length); if(!dispo.some(x=>x.id===exo))exo=dispo[0]?.id;
+  const I=indic(), dispo=tousEx().filter(x=>logsEx(x.id).length); if(!dispo.some(x=>x.id===exo))exo=dispo[0]?.id;
   if(!S.logs.length)return`<h1>Progression</h1><section class="pan"><h2>Tes courbes démarrent à la première séance</h2><p class="mut">Tu verras ici ta charge d'entraînement par semaine et l'évolution de chaque exercice.</p><button class="go" data-a="aller" data-v="seance">Choisir une séance</button></section>`;
-  return`<h1>Progression</h1>
-  <section class="pan"><div class="rang entre"><h2>Évolution par exercice</h2>${dispo.length?`<select id="choix" data-c="exo" aria-label="Exercice" style="width:auto;max-width:100%">${dispo.map(x=>`<option value="${x.id}"${x.id===exo?' selected':''}>${esc(x.nom)}</option>`).join('')}</select>`:''}</div><p class="mut" id="ctxt"></p><svg id="courbe" role="img" aria-labelledby="ctxt"></svg></section>
-  <section class="pan"><h2>Charge par semaine</h2><p class="mut">Durée × RPE. <span style="color:var(--v)">Musculation</span> et <span style="color:var(--t)">course</span>.</p><div class="barres">${ss.map(x=>{const t=x.m+x.c;return`<div><span>${t?fr(t,0):''}</span>${x.c?`<i class="c" style="height:${x.c/mx*140}px"></i>`:''}${x.m?`<i class="${x.c?'':'haut'}" style="height:${x.m/mx*140}px"></i>`:''}<span>${dt(x.L).getDate()}/${dt(x.L).getMonth()+1}</span></div>`}).join('')}</div></section>
-  <section class="trois"><div class="pan"><h3>Monotonie, semaine passée</h3><b class="num">${I.mono?fr(I.mono,2):'—'}</b><p class="mut">${I.mono==null?'Il faut une semaine complète avec des RPE.':I.mono>2?'Au-dessus de 2 : varie davantage jours durs et jours faciles.':'Sous 2 : bon contraste entre les jours.'} Foster et al. 2001.</p></div>
-  <div class="pan"><h3>Charge aiguë / chronique</h3><b class="num">${I.ratio?fr(I.ratio,2):'—'}</b><p class="mut">${I.ratio==null?'Il faut 4 semaines terminées.':I.ratio>1.5?'Au-dessus de 1,5 : hausse brutale, allège cette semaine.':'Sous 1,5 : pas de hausse brutale.'} Repère de ton cours, pas une prédiction de blessure.</p></div></section>
-  <section class="pan" style="gap:0"><h2 style="margin-bottom:8px">Historique</h2>${[...S.logs].sort((a,b)=>a.d<b.d?1:-1).slice(0,20).map(l=>`<div class="log"><span class="pastille ${l.t}"></span><span>${l.t==='c'?'Course':NOMS[l.s]}, ${nj(l.d)} ${court(l.d)}<br><span class="pt mut">${l.dur} min${l.km?' · '+fr(l.km)+' km':''} · RPE ${l.rpe??'à noter'}</span></span><button data-a="rpe" data-v="${l.id}">Modifier</button></div>`).join('')}</section>`;
+  return`<h1>Progression</h1><div class="duo">${vExercice(dispo)}${vCharge()}</div>
+  <div class="duo"><div class="tuiles">${tuile('mono','Monotonie',I.mono,2,3,'Jours variés','Trop monotone')}${tuile('ratio','Aiguë / chronique',I.ratio,1.5,2.25,'Pas de hausse brutale','Hausse brutale')}</div>${vHisto()}</div>`;
 }
-function courbe(){
-  const g=$('courbe');if(!g)return;const x=tousEx().find(y=>y.id===exo);if(!x){g.innerHTML='';return}
-  const k=charge(x.type), P=logsEx(exo).map(l=>{const s=l.ex.find(y=>y.id===exo).s;return{d:l.d,y:k?Math.max(...s.map(q=>q.kg||0)):Math.max(...s.map(q=>q.r)),r:s.map(q=>q.r).join(', ')}}).slice(-12);
-  const W=g.clientWidth,H=220,a=P[0],z=P[P.length-1],u=k?' kg':x.type==='sec'?' s':' reps';
-  $('ctxt').textContent=P.length>1?'De '+fr(a.y)+u+' à '+fr(z.y)+u+' en '+P.length+' séances. Dernières séries : '+z.r+'.':'Une seule séance pour l’instant : '+fr(z.y)+u+'.';
-  const lo=Math.min(...P.map(p=>p.y)),hi=Math.max(...P.map(p=>p.y)),X=i=>P.length>1?30+i*(W-60)/(P.length-1):W/2,Y=v=>hi===lo?100:170-(v-lo)/(hi-lo)*120;
-  const pas=Math.ceil(P.length/(W/62));
-  g.innerHTML=`<line x1="0" x2="${W}" y1="185" y2="185" stroke="#3d4440"/><path d="${P.map((p,i)=>(i?'L':'M')+X(i)+' '+Y(p.y)).join('')}" fill="none" stroke="#2ecc71" stroke-width="3"/>`+P.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="5" fill="#2ecc71"/>`+(i===0||i===P.length-1||p.y!==P[i-1].y?`<text x="${X(i)}" y="${Y(p.y)-13}" fill="#f1f4f2" font-size="15" font-weight="600" text-anchor="middle">${fr(p.y)}</text>`:'')+((P.length-1-i)%pas===0?`<text x="${X(i)}" y="207" fill="#a9b2ad" font-size="13" text-anchor="middle">${dt(p.d).getDate()}/${dt(p.d).getMonth()+1}</text>`:'')).join('');
-}
-const ro=new ResizeObserver(courbe);
 
 // ---------- rendu ----------
 const VUES={semaine:vSemaine,seance:vSeance,programme:vProgramme,progression:vProgression};
@@ -438,14 +479,13 @@ function enfants(a,b){
   A.slice(B.length).forEach(n=>n.remove());
 }
 function rendre(neuf){
-  const e=ecran();if(affiche!==e)semV=null;const h=VUES[e]();
+  const e=ecran();if(affiche!==e)semV=ptV=chV=null;const h=VUES[e]();
   if(neuf||affiche!==e){
     vue.innerHTML=h;affiche=e;scrollTo(0,e==='seance'&&!S.encours?0:posH[e]||0);
     vue.animate(calme.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'});
   }else{gab.innerHTML=h;enfants(vue,gab.content)}
   document.querySelectorAll('nav a').forEach(a=>a.hash.slice(1)===e?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const t=vue.querySelector('h1');$('ht').textContent=t.dataset.t||t.textContent;titre();
-  ro.disconnect();if($('courbe'))ro.observe($('courbe'));
   tic();
 }
 function titre(){const t=vue.querySelector('h1');if(t)$('haut').classList.toggle('on',t.getBoundingClientRect().bottom<$('haut').offsetHeight-12)}
@@ -456,6 +496,8 @@ const aller=h=>{posH[h]=0;if(ecran()===h)rendre(true);else location.replace('#'+
 // la nouvelle semaine, ou la nouvelle séance, arrive du côté où l'on va
 function entrer(sens,quoi='.jours',de=36){const j=vue.querySelector(quoi);if(!j)return;j.getAnimations().forEach(a=>a.cancel());j.style.transform='';j.style.opacity='';
   j.animate(calme.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateX('+sens*de+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})}
+// la courbe d'un autre exercice se dessine de gauche à droite
+function dessiner(){vue.querySelector('.graph.lig')?.animate(calme.matches?[{opacity:0},{opacity:1}]:[{clipPath:'inset(-10px 100% -10px 0)'},{clipPath:'inset(-10px 0 -10px 0)'}],{duration:calme.matches?200:520,easing:'cubic-bezier(.32,.72,0,1)'})}
 // un conseil traité se replie, puis la liste se met à jour
 function retirer(id){sauver();const e=$('cs-'+id);if(!e||calme.matches){rendre();return}
   e.style.overflow='hidden';e.style.minHeight='0';e.animate([{height:e.offsetHeight+'px',opacity:1},{height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px'}],{duration:260,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'}).onfinish=()=>rendre()}
@@ -466,10 +508,10 @@ function retirer(id){sauver();const e=$('cs-'+id);if(!e||calme.matches){rendre()
   const bouger=x=>{const j=d.j;j.style.transform='translateX('+x+'px)';j.style.opacity=1-Math.min(.6,Math.abs(x)/j.offsetWidth)};
   // sans ça, le navigateur croit à un défilement lancé et avale l'appui suivant
   const garder=ev=>{if(pris&&ev.cancelable)ev.preventDefault()};
-  const poser=()=>vue.querySelectorAll('[data-gl],.sems').forEach(z=>z.addEventListener('touchmove',garder,{passive:false}));
-  const viser=x=>{const b=[...d.j.querySelectorAll('.sem')].reduce((a,z)=>{const q=z.getBoundingClientRect(),e=Math.abs(x-q.left-q.width/2);return!a||e<a.e?{z,e}:a},null).z;if(b.getAttribute('aria-pressed')!=='true')A.voir(b.dataset.v)};
+  const poser=()=>vue.querySelectorAll('[data-gl],[data-parc]').forEach(z=>z.addEventListener('touchmove',garder,{passive:false}));
+  const viser=x=>{const b=[...d.j.querySelectorAll('button')].reduce((a,z)=>{const q=z.getBoundingClientRect(),e=Math.abs(x-q.left-q.width/2);return!a||e<a.e?{z,e}:a},null).z;if(b.getAttribute('aria-pressed')!=='true')A[b.dataset.a](b.dataset.v)};
   new MutationObserver(poser).observe(vue,{childList:true,subtree:true});poser();
-  vue.addEventListener('pointerdown',ev=>{const j=ev.target.closest('[data-gl],.sems');pris=false;if(!j||ev.button||!ev.isPrimary||(j.matches('.sea')&&(large.matches||ev.pointerType==='mouse')))return;d={j,barres:j.matches('.sems'),id:ev.pointerId,x:ev.clientX,y:ev.clientY,t:ev.timeStamp,der:ev.clientX,v:0}});
+  vue.addEventListener('pointerdown',ev=>{const j=ev.target.closest('[data-gl],[data-parc]');pris=false;if(!j||ev.button||!ev.isPrimary||(j.matches('.sea')&&(large.matches||ev.pointerType==='mouse')))return;d={j,barres:'parc'in j.dataset,id:ev.pointerId,x:ev.clientX,y:ev.clientY,t:ev.timeStamp,der:ev.clientX,v:0}});
   vue.addEventListener('pointermove',ev=>{if(!d||ev.pointerId!==d.id)return;const dx=ev.clientX-d.x;
     if(!pris){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(ev.clientY-d.y)*1.2)return;pris=true;d.x=ev.clientX;d.j.getAnimations().forEach(a=>a.cancel());d.j.setPointerCapture(d.id)}
     const n=ev.timeStamp;if(ev.clientX!==d.der){d.v=(ev.clientX-d.der)/Math.max(n-d.t,8)*1000;d.der=ev.clientX;d.t=n}if(d.barres){viser(ev.clientX);return}
@@ -482,7 +524,7 @@ function retirer(id){sauver();const e=$('cs-'+id);if(!e||calme.matches){rendre()
     const o=j.style.opacity;j.style.transform='';j.style.opacity='';
     sortie=j.animate([{transform:'translateX('+ici+'px)',opacity:o},{transform:'translateX('+but+'px)',opacity:part?0:1}],{duration:part?Math.max(90,Math.min(170,(w*.7-Math.abs(x))/Math.max(900,Math.abs(v))*1000)):280,easing:'cubic-bezier(.23,1,.32,1)',fill:part?'forwards':'none'});sortie.onfinish=fin};
   vue.addEventListener('pointerup',lache);vue.addEventListener('pointercancel',lache);
-  vue.addEventListener('click',ev=>{if(pris&&ev.target.closest('[data-gl],.sems')){ev.preventDefault();ev.stopPropagation()}},true);
+  vue.addEventListener('click',ev=>{if(pris&&ev.target.closest('[data-gl],[data-parc]')){ev.preventDefault();ev.stopPropagation()}},true);
 }
 
 // ---------- fenêtres ----------
@@ -597,7 +639,11 @@ const A={
   serie:v=>{const x=S.encours.ex[+v],z=x.s[x.s.length-1];x.s.push({r:z.r,kg:z.kg,ok:false});maj()},
   rplus:()=>{const r=S.encours.repos;r.fin+=15e3;r.tot+=15;sauver();tic()}, rstop:()=>{if(S.encours)S.encours.repos=null;finT=0;sauver();tic()},
   fin:finir, abandon:()=>fen('Abandonner cette séance ?','<p>Les séries validées seront perdues. Pour les garder, choisis plutôt « Terminer la séance ».</p>','Abandonner',()=>{S.encours=null;sauver();setTimeout(()=>aller('semaine'))},ANNULER),
-  voir:v=>{semV=+v;rendre()}, pm:(v,b)=>{const i=b.parentNode.querySelector('input');if(v>0)i.stepUp(+v);else i.stepDown(-v)},
+  voir:v=>{semV=+v;rendre()}, pt:v=>{ptV=+v;rendre()}, semc:v=>{chV=+v;rendre()}, toush:()=>{tousH=!tousH;rendre()},
+  repere:v=>v==='mono'
+    ?fen('Monotonie','<p>Elle compare tes jours entre eux sur la semaine passée : charge moyenne par jour, divisée par l’écart entre les jours. Plus tes jours se ressemblent, plus elle monte.</p><p>Au-dessus de 2, varie davantage jours durs et jours faciles.</p><p class="pt mut">Source : Foster et al. 2001. Il faut une semaine complète avec des RPE.</p>','Compris',null)
+    :fen('Charge aiguë / chronique','<p>C’est la charge de la semaine passée, divisée par la moyenne des 3 semaines d’avant.</p><p>Au-dessus de 1,5, la hausse est brutale : allège cette semaine.</p><p class="pt mut">Repère de ton cours, pas une prédiction de blessure. Il faut 4 semaines terminées.</p>','Compris',null),
+  pm:(v,b)=>{const i=b.parentNode.querySelector('input');if(v>0)i.stepUp(+v);else i.stepDown(-v)},
   sea:v=>{const a=seaVue();if(v===a)return;seaV=v;rendre();entrer(v>a?1:-1,'.sea.vu')},
   pourquoi:()=>fen('Pourquoi ce découpage ?','<p>Trois semaines qui montent, puis une semaine allégée : c’est l’organisation type de ton cours.</p><p>L’endurance prépare muscles et tendons. Ensuite, 8 à 12 reps pour prendre du muscle (efforts répétés, cours d’O. Bernard).</p><p class="mut">Les 15 à 20 reps de l’endurance ne viennent pas de tes cours : c’est un choix à confirmer.</p>','Compris',null),
   sem:v=>{const i=+v,s=S.semaines[i];fen('Semaine '+(i+1),`${regle('s','Séries par exercice',s.s,'min="1" max="8"')}${regle('min','Reps minimum',s.min,'min="1" max="50"')}${regle('max','Reps maximum',s.max,'min="1" max="50"')}${regle('repos','Repos, en secondes',s.repos,'min="10" max="300"',5)}<label class="coche"><input type="checkbox" name="leg"${s.leg?' checked':''}>Semaine allégée</label><label class="coche"><input type="checkbox" name="suite">Copier reps et repos sur les semaines suivantes de la phase</label>`,'Enregistrer',f=>{const mi=+f.min,ma=Math.max(mi,+f.max);Object.assign(s,{s:+f.s,repos:+f.repos,min:mi,max:ma,leg:!!f.leg});if(f.suite)S.semaines.forEach((z,j)=>{if(j>i&&z.p===s.p)Object.assign(z,{min:mi,max:ma,repos:s.repos})});maj()})},
@@ -620,7 +666,7 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]');if(!b||b.disabled||(tenu&&b.matches(pasA)))return;A[b.dataset.a]?.(b.dataset.v,b)});
 document.addEventListener('change',ev=>{const b=ev.target,c=b.dataset?.c;if(!c)return;
   if(c==='kg'){const[x,q,j]=serie(b.dataset.v);q.kg=b.value?+b.value:null;x.s.slice(j+1).forEach(z=>{if(!z.ok)z.kg=q.kg});maj()}
-  if(c==='exo'){exo=b.value;courbe()}
+  if(c==='exo'){exo=b.value;ptV=null;rendre();dessiner()}
   if(c==='debut'&&b.value){S.debut=lundi(b.value);maj()}});
 addEventListener('hashchange',()=>{posH[affiche]=scrollY;rendre(true)});
 if('scrollRestoration'in history)history.scrollRestoration='manual';
