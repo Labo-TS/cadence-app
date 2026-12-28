@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b0d0c">
 <link rel="apple-touch-icon" href="icone-180.png?v=2">
-<link rel="icon" type="image/png" href="icone-180.png?v=2">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="lancement-iphone14.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Carnet de musculation à la maison, version d'essai. On place trois séances dans la semaine, on valide chaque série avec un minuteur de repos, on note un RPE et on reçoit des conseils de progression. Fond noir, panneaux gris, vert pour la musculation et turquoise pour la course, avec sept carrés pour les jours. Autres noms : journal d'entraînement, tracker de séances, programme de 12 semaines.">
@@ -44,7 +45,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:34px;text-overflow:
 .pan{background:var(--pan);border-radius:20px;padding:18px;display:grid;gap:12px;align-content:start}
 .pile{display:grid;gap:16px;align-content:start}
 .duo{display:grid;gap:16px}@media(min-width:820px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-main{max-width:1120px;margin:0 auto;padding:calc(var(--sh) + 22px) 16px 0;display:grid;gap:20px}
+main{max-width:980px;margin:0 auto;padding:calc(var(--sh) + 22px) 16px 0;display:grid;gap:20px}
 .entete{display:flex;gap:10px;align-items:center;justify-content:space-between}.entete h1{flex:1}.entete+p{margin-top:6px}
 .fleches{display:flex;gap:8px;flex:none}.fleches button{width:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center}.fleches svg{width:20px}
 .essai{text-align:center;padding:4px 12px}
@@ -63,10 +64,10 @@ nav a:active svg{transform:scale(.9)}
 nav a[aria-current]{color:var(--v)}nav a[aria-current] svg{stroke-width:2.2}nav a[aria-current] .f{fill-opacity:.24}
 /* semaine */
 .marque{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:700;letter-spacing:-.025em;line-height:1}.marque svg{height:28px;display:block}
-.jours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.4vw,14px)}
+.jours{touch-action:pan-y;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.4vw,14px)}
 .jour{background:none;padding:0;border-radius:14px;display:grid;gap:6px;justify-items:center;font-weight:500;min-height:0}
 .jour:active{background:none;transform:scale(.94)}
-.car{width:100%;aspect-ratio:1;border-radius:26%;background:var(--gris);display:flex;overflow:hidden;gap:3px;color:var(--sur)}
+.car{width:100%;aspect-ratio:1;border-radius:min(26%,28px);background:var(--gris);display:flex;overflow:hidden;gap:3px;color:var(--sur)}
 .car i{flex:1;display:grid;place-items:center}.car svg{width:62%;max-width:64px;display:block}
 .car i.m{background:var(--v)}.car i.c{background:var(--t)}
 .car.prevu{background:none;border:clamp(2px,.5vw,4px) solid var(--v);color:var(--v)}
@@ -75,7 +76,15 @@ nav a[aria-current]{color:var(--v)}nav a[aria-current] svg{stroke-width:2.2}nav 
 .jour.vise .car{outline:2px dashed var(--ink);outline-offset:2px}
 .jn{font-size:14px;color:var(--mut)}.jl{font-size:13px;color:var(--mut);line-height:1.2;min-height:16px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.av{border-top:1px solid var(--gris);padding-top:14px;display:grid;gap:6px}.av:first-of-type{border:0;padding-top:0}.av .rang{margin-top:4px}
+.sous{overflow:hidden}.sous>span{display:flex;flex-wrap:wrap;margin-left:-17px}.sous i{font-style:normal;padding-left:17px;position:relative}.sous i::before{content:"·";position:absolute;left:6px}
+.surtitre{font-size:15px;font-weight:600;color:var(--v)}.surtitre+h2{font-size:26px;letter-spacing:-.02em;margin-top:-8px}
+button.course{display:flex;align-items:center;justify-content:center;gap:9px}button.course svg{width:22px;color:var(--t)}
+.cons{padding:0;gap:0;overflow:hidden}.cons>.vide,.cons>.entete{padding:18px}.cons>.entete{padding-bottom:10px}.cons>.vide{padding-top:0}.nb{color:var(--mut);font:600 17px var(--chif)}
+.cs{width:100%;min-height:64px;padding:10px 16px 10px 18px;background:none;border-radius:0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:12px;align-items:center;position:relative}
+.cs:active{transform:none;background:var(--gris)}.cs+.cs::before{content:"";position:absolute;inset:0 0 auto 18px;height:1px;background:var(--gris)}
+.cs small{display:block;font-size:15px;font-weight:400;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs b{display:block;font-size:17px;font-weight:600}
+.cons>.pied{padding:8px 18px 18px;display:grid;gap:2px}
+.gros{font:700 30px/1.1 var(--chif);letter-spacing:-.02em}
 /* séance */
 .etroit{width:100%;max-width:640px;margin:0 auto;display:grid;gap:18px}
 .barre{height:6px;border-radius:3px;background:var(--gris);overflow:hidden}.barre i{display:block;height:100%;border-radius:3px;background:var(--v);transform-origin:left;transition:transform .45s var(--sortie)}
@@ -287,7 +296,13 @@ function alerte(L){
   return'';
 }
 const pr=c=>(c.ap.m||(c.ap.kg&&c.ap.kg!==S.cible[c.ex]?.kg))?1:0;
-const carteConseil=c=>`<div class="av"><div class="pt mut">${esc(c.nom)}</div><h3>${esc(c.titre)}</h3><p>${esc(c.raison)}</p><p class="pt mut">${esc(c.src)}</p><div class="rang"><button class="go" data-a="oui" data-v="${c.id}">Appliquer</button><button data-a="modif" data-v="${c.id}">Modifier</button><button class="lien" data-a="non" data-v="${c.id}">Ignorer</button></div></div>`;
+let tousC=false; // liste des conseils dépliée
+const ligneConseil=c=>`<button class="cs" id="cs-${c.id}" data-a="conseil" data-v="${c.id}"><span><small>${esc(c.nom)}</small><b>${esc(c.titre)}</b></span><span class="chev">${CHEVD}</span></button>`;
+function vConseils(){
+  const L=[...S.conseils].sort((a,b)=>pr(b)-pr(a)), n=L.length, reste=n-4;
+  if(!n)return'<section class="pan cons"><div class="entete"><h2>Conseils</h2></div><p class="mut vide">Ils arrivent après chaque séance, selon tes reps, tes charges et ton RPE.</p></section>';
+  return`<section class="pan cons"><div class="entete"><h2>Conseils</h2><span class="nb">${n}</span></div>${(tousC||reste<2?L:L.slice(0,4)).map(ligneConseil).join('')}<div class="pied">${reste>1?`<button class="lien" data-a="tousc" aria-expanded="${tousC}">${tousC?'Réduire la liste':'Voir les '+reste+' autres'}</button>`:''}${n>1?'<button class="plein" data-a="ouitout">Tout appliquer</button>':''}</div></section>`;
+}
 function vSemaine(){
   const w=iSem(lu), sem=S.semaines[w], js=Array.from({length:7},(_,i)=>plus(lu,i));
   const fait=S.logs.filter(l=>l.t==='m'&&js.includes(l.d)).map(l=>l.s), prevus=js.map(d=>S.plan[d]).filter(Boolean);
@@ -295,17 +310,17 @@ function vSemaine(){
   const rates=Object.keys(S.plan).filter(d=>d<auj()).sort(), sansRpe=S.logs.filter(l=>l.rpe==null);
   const futur=js[6]>=auj(), p=S.plan[auj()], al=alerte(lu);
   let act='';
-  if(S.encours)act=`<h2>Séance ${NOMS[S.encours.s]} en cours</h2><button class="go plein" data-a="aller" data-v="seance">Reprendre</button>`;
-  else if(p)act=`<h2>Aujourd'hui : ${NOMS[p]}</h2><p class="mut">${S.seances[p].map(x=>esc(x.nom)).join(', ')}</p><button class="go plein" data-a="start" data-v="${p}">Démarrer la séance</button>`;
+  if(S.encours)act=`<p class="surtitre">Séance en cours</p><h2>${NOMS[S.encours.s]}</h2><p class="mut">${S.encours.ex.flatMap(x=>x.s).filter(x=>x.ok).length} séries sur ${S.encours.ex.flatMap(x=>x.s).length}</p><button class="go plein" data-a="aller" data-v="seance">Reprendre</button>`;
+  else if(p)act=`<p class="surtitre">Aujourd'hui</p><h2>${NOMS[p]}</h2><p class="mut">${S.seances[p].map(x=>esc(x.nom)).join(', ')}</p><button class="go plein" data-a="start" data-v="${p}">Démarrer la séance</button>`;
   else{const n=Object.keys(S.plan).filter(d=>d>auj()).sort()[0];act=`<h2>Rien de prévu aujourd'hui</h2><p class="mut">${n?'Prochaine séance : '+NOMS[S.plan[n]]+', '+nj(n)+'.':'Place tes séances de la semaine pour les voir ici.'}</p>`}
-  return`<div class="marque">${LOGO}Cadence</div><div><div class="entete"><h1>${sem?'Semaine '+(w+1)+' sur 12':w<0?'Avant le programme':'Programme terminé'}</h1><div class="fleches"><button data-a="nav" data-v="-7" aria-label="Semaine précédente">${CHEVG}</button><button data-a="nav" data-v="7" aria-label="Semaine suivante">${CHEVD}</button></div></div><p class="mut">${court(lu)} au ${court(js[6])}${sem?' · '+PH[sem.p]+', '+sem.s+' séries de '+sem.min+' à '+sem.max+(sem.leg?', semaine allégée':''):''}</p>${lu!==lundi(auj())?'<button class="lien" data-a="nav" data-v="0" style="margin-left:-8px">Revenir à cette semaine</button>':''}</div>
+  return`<div class="marque">${LOGO}Cadence</div><div><div class="entete"><h1>${sem?'Semaine '+(w+1)+' sur 12':w<0?'Avant le programme':'Programme terminé'}</h1><div class="fleches"><button data-a="nav" data-v="-7" aria-label="Semaine précédente">${CHEVG}</button><button data-a="nav" data-v="7" aria-label="Semaine suivante">${CHEVD}</button></div></div><p class="mut sous"><span><i>${court(lu)} au ${court(js[6])}</i>${sem?' <i>'+PH[sem.p]+(sem.leg?', semaine allégée':'')+'</i> <i>'+sem.s+' séries de '+sem.min+' à '+sem.max+'</i>':''}</span></p>${lu!==lundi(auj())?'<button class="lien" data-a="nav" data-v="0" style="margin-left:-8px">Revenir à cette semaine</button>':''}</div>
   <div class="jours">${js.map(jour).join('')}</div>
   ${al?`<p class="pan">${al}</p>`:''}
   ${aplacer.length&&futur?`<div class="rang"><span>${place?'Touche maintenant un jour :':'À placer :'}</span>${aplacer.map(s=>`<button class="chip" aria-pressed="${place===s}" data-a="chip" data-v="${s}">${NOMS[s]}</button>`).join('')}</div>`:''}
-  <div class="duo"><div class="pile"><section class="pan">${act}<button class="plein" data-a="course">J'ai couru</button></section>
+  <div class="duo"><div class="pile"><section class="pan">${act}<button class="plein course" data-a="course">${COUR}J'ai couru</button></section>
   ${rates.map(d=>`<section class="pan"><h3>${NOMS[S.plan[d]]} du ${nj(d)} ${court(d)} n'a pas été faite</h3><p class="mut">Tu décides : la reporter ou la sauter.</p><div class="rang"><button class="go" data-a="report" data-v="${d}">Reporter</button><button data-a="saute" data-v="${d}">Sauter</button></div></section>`).join('')}
   ${sansRpe.map(l=>`<section class="pan"><h3>RPE à noter</h3><p class="mut">${l.t==='c'?'Course':NOMS[l.s]} du ${nj(l.d)}</p><button data-a="rpe" data-v="${l.id}">Noter mon ressenti</button></section>`).join('')}</div>
-  <section class="pan"><h2>Conseils${S.conseils.length?' ('+S.conseils.length+')':''}</h2>${S.conseils.length?[...S.conseils].sort((a,b)=>pr(b)-pr(a)).slice(0,3).map(carteConseil).join('')+(S.conseils.length>3?`<p class="mut">${S.conseils.length-3} autre${S.conseils.length>4?'s':''} ensuite.</p><button data-a="ouitout">Tout appliquer</button>`:''):'<p class="mut">Ils arrivent après chaque séance, selon tes reps, tes charges et ton RPE.</p>'}</section></div>
+  ${vConseils()}</div>
   <p class="essai pt mut">Version d'essai${S.exemple?' avec des séances inventées':''}. Tes données restent sur cet appareil.${S.exemple?'<br><button class="lien" data-a="zero">Repartir de zéro</button>':''}</p>`;
 }
 
@@ -413,6 +428,34 @@ addEventListener('scroll',titre,{passive:true});
 const maj=()=>{sauver();rendre()};
 const aller=h=>{posH[h]=0;if(ecran()===h)rendre(true);else location.replace('#'+h)};
 
+// la nouvelle semaine arrive du côté où l'on va
+function entrer(sens,de=36){const j=vue.querySelector('.jours');if(!j)return;j.getAnimations().forEach(a=>a.cancel());j.style.transform='';j.style.opacity='';
+  j.animate(calme.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateX('+sens*de+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})}
+// un conseil traité se replie, puis la liste se met à jour
+function retirer(id){sauver();const e=$('cs-'+id);if(!e||calme.matches){rendre();return}
+  e.style.overflow='hidden';e.style.minHeight='0';e.animate([{height:e.offsetHeight+'px',opacity:1},{height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px'}],{duration:260,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'}).onfinish=()=>rendre()}
+// glisser les sept carrés change de semaine : ils suivent le doigt
+{
+  let d=null,pris=false;
+  const bouger=x=>{const j=d.j;j.style.transform='translateX('+x+'px)';j.style.opacity=1-Math.min(.6,Math.abs(x)/j.offsetWidth)};
+  // sans ça, le navigateur croit à un défilement lancé et avale l'appui suivant
+  const garder=ev=>{if(pris&&ev.cancelable)ev.preventDefault()};
+  const poser=()=>vue.querySelector('.jours')?.addEventListener('touchmove',garder,{passive:false});
+  new MutationObserver(poser).observe(vue,{childList:true,subtree:true});poser();
+  vue.addEventListener('pointerdown',ev=>{const j=ev.target.closest('.jours');pris=false;if(!j||ev.button||!ev.isPrimary)return;d={j,id:ev.pointerId,x:ev.clientX,y:ev.clientY,t:ev.timeStamp,der:ev.clientX,v:0}});
+  vue.addEventListener('pointermove',ev=>{if(!d||ev.pointerId!==d.id)return;const dx=ev.clientX-d.x;
+    if(!pris){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(ev.clientY-d.y)*1.2)return;pris=true;d.x=ev.clientX;d.j.getAnimations().forEach(a=>a.cancel());d.j.setPointerCapture(d.id)}
+    const n=ev.timeStamp;if(ev.clientX!==d.der){d.v=(ev.clientX-d.der)/Math.max(n-d.t,8)*1000;d.der=ev.clientX;d.t=n}bouger(ev.clientX-d.x)});
+  const lache=ev=>{if(!d||ev.pointerId!==d.id)return;const g=d,j=g.j,x=ev.clientX-g.x,w=j.offsetWidth,v=ev.type==='pointercancel'||ev.timeStamp-g.t>100?0:g.v;d=null;if(!pris)return;setTimeout(()=>{pris=false},60);
+    const part=ev.type!=='pointercancel'&&v*x>=0&&(Math.abs(x)>w*.28||Math.abs(v)>450), but=part?Math.sign(x)*w*.7:0;
+    const fin=()=>{if(part)A.nav(x<0?'7':'-7')};
+    if(calme.matches){j.style.transform='';j.style.opacity='';fin();return}
+    const o=j.style.opacity;j.style.transform='';j.style.opacity='';
+    j.animate([{transform:'translateX('+(ev.type==='pointercancel'?0:x)+'px)',opacity:o},{transform:'translateX('+but+'px)',opacity:part?0:1}],{duration:part?Math.max(90,Math.min(170,(w*.7-Math.abs(x))/Math.max(900,Math.abs(v))*1000)):280,easing:'cubic-bezier(.23,1,.32,1)',fill:part?'forwards':'none'}).onfinish=fin};
+  vue.addEventListener('pointerup',lache);vue.addEventListener('pointercancel',lache);
+  vue.addEventListener('click',ev=>{if(pris&&ev.target.closest('.jours')){ev.preventDefault();ev.stopPropagation()}},true);
+}
+
 // ---------- fenêtres ----------
 // Une fenêtre monte du bas de l'écran. fy : décalage actuel en px, fh : course complète.
 let quand=null, fy=0, fh=1, stop=null, enFin=false;
@@ -444,15 +487,16 @@ $('voile').addEventListener('click',()=>fermer());
 {
   const f=$('df');let d=null,glisse=false;
   f.addEventListener('pointerdown',ev=>{glisse=false;if(ev.button||!ev.isPrimary||f.inert||ev.target.closest('input,select,textarea')||!(f.classList.contains('libre')||ev.target.closest('.poignee')))return;
-    d={id:ev.pointerId,x:ev.clientX,y:ev.clientY,dep:fy,t:performance.now(),der:ev.clientY,v:0,pris:!!stop&&fy>1};if(d.pris){stop();enFin=false}});
+    d={id:ev.pointerId,x:ev.clientX,y:ev.clientY,dep:fy,t:ev.timeStamp,der:ev.clientY,v:0,pris:!!stop&&fy>1};if(d.pris){stop();enFin=false}});
   f.addEventListener('pointermove',ev=>{if(!d||ev.pointerId!==d.id)return;const dy=ev.clientY-d.y;
     if(!glisse){if(Math.abs(dy)<8||Math.abs(dy)<Math.abs(ev.clientX-d.x))return;glisse=true;stop?.();enFin=false;d.dep=fy;d.y=ev.clientY;f.setPointerCapture(d.id)}
-    const n=performance.now();if(ev.clientY!==d.der){d.v=(ev.clientY-d.der)/Math.max(n-d.t,8)*1000;d.der=ev.clientY;d.t=n}
+    const n=ev.timeStamp;if(ev.clientY!==d.der){d.v=(ev.clientY-d.der)/Math.max(n-d.t,8)*1000;d.der=ev.clientY;d.t=n}
     const y=d.dep+ev.clientY-d.y;poser(y>=0?y:-(-y*80*.55)/(80-.55*y))});
-  const lache=ev=>{if(!d||ev.pointerId!==d.id)return;const v=ev.type==='pointercancel'||performance.now()-d.t>50?0:d.v,pris=d.pris;d=null;
+  const lache=ev=>{if(!d||ev.pointerId!==d.id)return;const v=ev.type==='pointercancel'||ev.timeStamp-d.t>100?0:d.v,pris=d.pris;d=null;
     if(!glisse){if(pris)ressort(0,0);return}
     if(ev.type!=='pointercancel'&&v>-200&&(fy>fh*.4||v>500))fermer(v);else ressort(0,v,null,.32,v?.86:1);setTimeout(()=>{glisse=false},60)};
   f.addEventListener('pointerup',lache);f.addEventListener('pointercancel',lache);
+  f.addEventListener('touchmove',ev=>{if(glisse&&ev.cancelable)ev.preventDefault()},{passive:false}); // même raison que pour les semaines
   f.addEventListener('click',ev=>{if(glisse){ev.preventDefault();ev.stopPropagation()}},true);
   // clavier de l'iPhone : la fenêtre remonte au-dessus
   const vv=window.visualViewport;vv?.addEventListener('resize',()=>{if(!$('dlg').open)return;const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);f.style.marginBottom=k>80?k+'px':'';f.style.maxHeight=k>80?vv.height-24+'px':''});
@@ -506,14 +550,16 @@ function appliquer(c,ap=c.ap){const x=tousEx().find(y=>y.id===c.ex), l=S.logs.fi
 
 // ---------- actions ----------
 const A={
-  aller:v=>aller(v), nav:v=>{lu=v==='0'?lundi(auj()):plus(lu,+v);place=null;rendre()},
+  aller:v=>aller(v), nav:v=>{const a=lu;lu=v==='0'?lundi(auj()):plus(lu,+v);place=null;rendre();entrer(lu>a?1:-1)},
   chip:v=>{place=place===v?null:v;rendre()},
   jour:v=>{if(place&&v>=auj()&&!S.plan[v]){S.plan[v]=place;place=null;maj()}else fJour(v)},
   start:demarrer, course:()=>fCourse(), saute:v=>{delete S.plan[v];maj()},
   report:v=>fen('Reporter '+NOMS[S.plan[v]],`<label>Nouveau jour<select name="vers" id="fvers">${jDispo(v).map(x=>`<option value="${x}">${nj(x)} ${court(x)}</option>`).join('')}</select></label>`,'Reporter',f=>{if(f.vers){S.plan[f.vers]=S.plan[v];delete S.plan[v];maj()}}),
   rpe:v=>fLog(S.logs.find(l=>l.id===+v)), note:(v,b)=>{$('frpe').value=v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))},
-  oui:v=>{appliquer(S.conseils.find(c=>c.id===+v));maj()}, non:v=>{S.conseils=S.conseils.filter(c=>c.id!==+v);maj()}, ouitout:()=>{[...S.conseils].forEach(c=>appliquer(c));maj()},
-  modif:v=>{const c=S.conseils.find(y=>y.id===+v), k=c.ap.kg!=null;fen(esc(c.nom),`<div class="deux">${k?`<label>Charge<select name="kg" id="fkg">${POIDS.map(p=>`<option value="${p}"${p===c.ap.kg?' selected':''}>${fr(p)} kg</option>`).join('')}</select></label>`:''}${num('reps','Reps ou secondes',c.ap.reps,'min="1" max="300" required')}</div>`,'Utiliser ces valeurs',f=>{appliquer(c,{...c.ap,kg:k?+f.kg:null,reps:+f.reps});maj()})},
+  oui:v=>{appliquer(S.conseils.find(c=>c.id===+v));retirer(v)}, non:v=>{S.conseils=S.conseils.filter(c=>c.id!==+v);retirer(v)}, tousc:()=>{tousC=!tousC;rendre()},
+  conseil:v=>{const c=S.conseils.find(y=>y.id===+v);if(c)fen(esc(c.nom),`<p class="gros">${esc(c.titre)}</p><p>${esc(c.raison)}</p><p class="pt mut">Source : ${esc(c.src)}</p>`,'Appliquer',(f,b)=>{if(b==='modif'){A.modif(v);return false}A[b==='non'?'non':'oui'](v)},'<button value="modif">Modifier</button><button value="non">Ignorer</button>')},
+  ouitout:()=>{const n=S.conseils.length;fen('Appliquer les '+n+' conseils ?','<p>Les cibles de tes prochaines séances changent. Tu pourras encore ajuster chaque charge dans Programme.</p>','Tout appliquer',()=>{[...S.conseils].forEach(c=>appliquer(c));tousC=false;maj()},ANNULER)},
+  modif:v=>{const c=S.conseils.find(y=>y.id===+v), k=c.ap.kg!=null;fen(esc(c.nom),`<div class="deux">${k?`<label>Charge<select name="kg" id="fkg">${POIDS.map(p=>`<option value="${p}"${p===c.ap.kg?' selected':''}>${fr(p)} kg</option>`).join('')}</select></label>`:''}${num('reps','Reps ou secondes',c.ap.reps,'min="1" max="300" required')}</div>`,'Utiliser ces valeurs',f=>{appliquer(c,{...c.ap,kg:k?+f.kg:null,reps:+f.reps});retirer(v)})},
   moins:v=>bouge(v,-1), plus:v=>bouge(v,1),
   ok:v=>{const[x,q]=serie(v);if(!q.ok&&charge(x.type)&&!q.kg){const[i,j]=v.split('.');$('kg-'+i+'-'+j).focus();$('kg-'+i+'-'+j).classList.add('manque');return}
     q.ok=!q.ok;const E=S.encours;if(q.ok){try{son=son||new(window.AudioContext||window.webkitAudioContext)();son.resume()}catch(z){}const t=est37(x,E.sem)&&!x.s.every(s=>s.ok)?15:E.sem.repos;E.repos=E.ex.every(y=>y.s.every(s=>s.ok))?null:{fin:Date.now()+t*1000,tot:t}}else E.repos=null;finT=0;maj();if(q.ok&&x.s.every(s=>s.ok))suite(E.ex.indexOf(x))},
