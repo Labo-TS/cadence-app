@@ -7,8 +7,8 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 
 ## Fichiers
 - `index.html` : version d'essai complète (HTML, CSS et JS dans un seul fichier, sans dépendance). Écrans Semaine, Séance, Programme, Progression.
-- `scriptable/widget-test.js` : widget iPhone avec de fausses séances. Aperçu correct sur l'iPhone 14 de Tom ; rangée de carrés à recentrer, icônes à ajouter.
-- `scriptable/garmin-test.js` : lecture des 3 dernières courses. Test réussi sur son iPhone.
+- `widget-test.js` : widget iPhone avec de fausses séances. Aperçu correct sur l'iPhone 14 de Tom ; rangée de carrés à recentrer, icônes à ajouter.
+- `garmin-test.js` : lecture des 3 dernières courses. Test réussi sur son iPhone.
 
 ## Décisions prises par Tom
 - Couleurs 60 % noir, 30 % gris, 10 % accent : vert `#2ECC71` pour la muscu, turquoise `#22C7D6` pour la course.
@@ -21,7 +21,7 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 - Courses jamais planifiées : importées de Garmin, Tom ajoute seulement son RPE.
 - Conseils tirés de ses cours, auteur cité, à appliquer, modifier ou ignorer.
 - Matériel : deux haltères réglables de 4 à 41,5 kg par 1,5 kg, élastiques, poids du corps. Ni banc ni barre de traction.
-- Hébergement : il a déjà un compte GitHub.
+- Hébergement : GitHub Pages, depuis le dépôt public `tominuww/cadence-app` (branche `main`, dossier racine).
 
 ## Choix de Claude, à faire confirmer
 - Les exercices de chaque séance. Aucun n'utilise encore les élastiques.
@@ -47,12 +47,13 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 - La clé est dans le trousseau de Scriptable (`garmin_cle_perso`) et dure un an au plus. Ne jamais la demander, l'afficher, l'écrire dans un fichier ou la publier sur GitHub.
 
 ## État actuel
+- En ligne : https://tominuww.github.io/cadence-app/. Un envoi sur `main` met la page à jour en quelques minutes.
+- Installé sur l'écran d'accueil de l'iPhone de Tom, le nom « Cadence » s'affiche sous l'icône. Pas encore d'image d'icône.
 - L'outil enregistre dans `localStorage` (clé `muscu-essai-v1`, objet `S`), sans synchronisation. Au premier lancement, il affiche des séances inventées.
 - Parcours complet testé dans Chrome au format iPhone, pas encore sur l'iPhone.
 
 ## Prochaines étapes
 1. Recueillir les retours de Tom sur la version d'essai et corriger.
-2. Mettre la page en ligne sur GitHub Pages.
-3. Créer la base Supabase et la connexion, remplacer `localStorage`, retirer l'exemple et les textes « version d'essai ».
-4. Relier le widget à Supabase, puis Garmin.
-5. Installer l'outil sur l'écran d'accueil de l'iPhone et dans le Dock du Mac.
+2. Créer la base Supabase et la connexion, remplacer `localStorage`, retirer l'exemple et les textes « version d'essai ».
+3. Relier le widget à Supabase, puis Garmin.
+4. Installer l'outil dans le Dock du Mac.
