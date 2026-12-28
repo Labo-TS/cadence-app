@@ -7,6 +7,7 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 
 ## Fichiers
 - `index.html` : version d'essai complète (HTML, CSS et JS dans un seul fichier, sans dépendance). Écrans Semaine, Séance, Programme, Progression.
+- `manifest.webmanifest`, `icone-180.png`, `icone-512.png` : installation en plein écran et image de l'icône (un haltère en barres de rythme).
 - `widget-test.js` : widget iPhone avec de fausses séances. Aperçu correct sur l'iPhone 14 de Tom ; rangée de carrés à recentrer, icônes à ajouter.
 - `garmin-test.js` : lecture des 3 dernières courses. Test réussi sur son iPhone.
 
@@ -22,6 +23,9 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 - Conseils tirés de ses cours, auteur cité, à appliquer, modifier ou ignorer.
 - Matériel : deux haltères réglables de 4 à 41,5 kg par 1,5 kg, élastiques, poids du corps. Ni banc ni barre de traction.
 - Hébergement : GitHub Pages, depuis le dépôt public `tominuww/cadence-app` (branche `main`, dossier racine).
+- Style sobre façon Apple : police du système, grands titres, barre du bas en icônes, fenêtres qui montent du bas et se ferment en glissant.
+- Séance en liste : l'exercice en cours est ouvert, les autres sont repliés, le suivant s'ouvre tout seul.
+- Refonte du visuel par étapes : la base et l'écran Séance d'abord, puis Semaine, Programme et Progression.
 
 ## Choix de Claude, à faire confirmer
 - Les exercices de chaque séance. Aucun n'utilise encore les élastiques.
@@ -48,9 +52,9 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 
 ## État actuel
 - En ligne : https://tominuww.github.io/cadence-app/. Un envoi sur `main` met la page à jour en quelques minutes.
-- Installé sur l'écran d'accueil de l'iPhone de Tom, le nom « Cadence » s'affiche sous l'icône. Pas encore d'image d'icône.
+- Installé sur l'écran d'accueil de l'iPhone de Tom, le nom « Cadence » s'affiche sous l'icône.
 - L'outil enregistre dans `localStorage` (clé `muscu-essai-v1`, objet `S`), sans synchronisation. Au premier lancement, il affiche des séances inventées.
-- Parcours complet testé dans Chrome au format iPhone, pas encore sur l'iPhone.
+- Base et écran Séance refaits, testés dans Chrome au format iPhone, pas encore sur l'iPhone.
 
 ## Prochaines étapes
 1. Recueillir les retours de Tom sur la version d'essai et corriger.
