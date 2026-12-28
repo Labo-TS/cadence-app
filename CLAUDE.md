@@ -23,7 +23,7 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 - Courses jamais planifiées : importées de Garmin, Tom ajoute seulement son RPE.
 - Conseils tirés de ses cours, auteur cité, à appliquer, modifier ou ignorer.
 - Matériel : deux haltères réglables de 4 à 41,5 kg par 1,5 kg, élastiques, poids du corps. Ni banc ni barre de traction.
-- Hébergement : GitHub Pages, depuis le dépôt public `tominuww/cadence-app` (branche `main`, dossier racine).
+- Hébergement : GitHub Pages, depuis le dépôt public `Labo-TS/cadence-app` (branche `main`, dossier racine).
 - Style sobre façon Apple : police du système, grands titres, barre du bas en icônes, fenêtres qui montent du bas et se ferment en glissant.
 - Séance en liste : l'exercice en cours est ouvert, les autres sont repliés, le suivant s'ouvre tout seul.
 - Refonte du visuel terminée : base, Séance, Semaine, Programme et Progression.
@@ -52,7 +52,7 @@ Outil léger : ne pas tout tracer ni tout programmer. La muscu est suivie série
 - La clé est dans le trousseau de Scriptable (`garmin_cle_perso`) et dure un an au plus. Ne jamais la demander, l'afficher, l'écrire dans un fichier ou la publier sur GitHub.
 
 ## État actuel
-- En ligne : https://tominuww.github.io/cadence-app/. Un envoi sur `main` met la page à jour en quelques minutes.
+- En ligne : https://labo-ts.github.io/cadence-app/. Un envoi sur `main` met la page à jour en quelques minutes.
 - Installé sur l'écran d'accueil de l'iPhone de Tom, le nom « Cadence » s'affiche sous l'icône.
 - L'outil enregistre dans `localStorage` (clé `muscu-essai-v1`, objet `S`), sans synchronisation. Au premier lancement, il affiche des séances inventées.
 - Tous les écrans sont refaits et testés dans Chrome au format iPhone, pas encore sur l'iPhone.
